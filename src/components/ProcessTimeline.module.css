@@ -144,6 +144,7 @@
 
 @media (max-width: 700px) {
   .grid { grid-template-columns: 1fr 1fr; }
+  .section { padding: 80px 18px; }
 }
 
 @media (max-width: 480px) {
@@ -156,4 +157,14 @@
   .forestTopMask { display: none; }
   .stepLabel { font-size: clamp(24px, 7vw, 36px); }
   .title { font-size: clamp(36px, 9vw, 60px); }
+}
+
+/* Disable slide-in entrance animation on mobile — it pushes content off-screen right */
+@media (max-width: 900px) {
+  /* The motion.div with entranceX is targeted via inline style — reset it in JS.
+     As a CSS safety net, constrain the section so overflowed content is hidden
+     and the layout always starts from x=0 */
+  .section {
+    overflow: hidden;
+  }
 }

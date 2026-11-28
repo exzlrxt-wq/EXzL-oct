@@ -58,6 +58,8 @@ export default function SmartVideo({ src, poster, className, active }) {
       muted
       loop
       playsInline
+      disablePictureInPicture
+      disableRemotePlayback
       preload={isActive ? "auto" : shouldAttachSrc ? "metadata" : "none"}
     />
   );

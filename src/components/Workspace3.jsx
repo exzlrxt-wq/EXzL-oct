@@ -148,7 +148,7 @@ export default function Workspace3() {
             variants={cardVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-40px" }}
+            viewport={{ once: true, amount: 0.05 }}
           >
             <div className={styles.cardHeader}>
               <span className={styles.cardTag}>{role.tag}</span>

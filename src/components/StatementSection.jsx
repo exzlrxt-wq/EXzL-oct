@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import {
   motion,
@@ -69,6 +69,15 @@ export default function StatementSection() {
   const ref     = useRef(null);
   const reduced = useReducedMotion();
   const [nActive, setNActive] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Disable ±1100px x-fly-in on mobile — it overflows the collapsed sticky container
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth <= 600);
+    check();
+    window.addEventListener("resize", check, { passive: true });
+    return () => window.removeEventListener("resize", check);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -141,38 +150,44 @@ export default function StatementSection() {
           </motion.div>
 
           {/* Main content — scroll-driven y lift only, no conflicting whileInView */}
-          <motion.div className={styles.inner} style={reduced ? {} : { y: contentY }}>
+          <motion.div className={styles.inner} style={reduced || isMobile ? { y: 0 } : { y: contentY }}>
 
             <div className={styles.collision}>
               <motion.span className={styles.signal}
-                style={reduced ? {} : { x: sigXspg, rotate: rawSigR, y: sigParY }}>
+                style={reduced || isMobile ? { x: 0, rotate: 0, y: 0 } : { x: sigXspg, rotate: rawSigR, y: sigParY }}>
                 Signal.
               </motion.span>
               <motion.span className={styles.noNoise}
-                style={reduced ? {} : { x: nnXspg, rotate: rawNnR, y: nnParY }}>
-                <span style={{ opacity: 0 }}>N</span>o{" "}
-                <AnimatedN active={nActive} />
-                <motion.span style={{ display: "inline-block", transformOrigin: "left center", willChange: "transform" }}
-                  animate={nActive ? { scaleX: [1, 1.055, 1] } : { scaleX: 1 }}
-                  transition={nActive ? { duration: 4, ease: "easeInOut", repeat: Infinity } : { duration: 0.3 }}>
-                  oise.
-                </motion.span>
+                style={reduced || isMobile ? { x: 0, rotate: 0, y: 0 } : { x: nnXspg, rotate: rawNnR, y: nnParY }}>
+                {isMobile ? (
+                  "No Noise."
+                ) : (
+                  <>
+                    <span style={{ opacity: 0 }}>N</span>o{" "}
+                    <AnimatedN active={nActive} />
+                    <motion.span style={{ display: "inline-block", transformOrigin: "left center", willChange: "transform" }}
+                      animate={nActive ? { scaleX: [1, 1.055, 1] } : { scaleX: 1 }}
+                      transition={nActive ? { duration: 4, ease: "easeInOut", repeat: Infinity } : { duration: 0.3 }}>
+                      oise.
+                    </motion.span>
+                  </>
+                )}
               </motion.span>
             </div>
 
             {/* Scan line */}
             <div className={styles.lineWrap}>
               <motion.div className={styles.scanLine}
-                style={reduced ? { scaleX: 1 } : { scaleX: lineScaleX }} />
+                style={reduced || isMobile ? { scaleX: 1 } : { scaleX: lineScaleX }} />
             </div>
 
             <motion.p className={styles.tagline}
-              style={reduced ? {} : { opacity: tagOp, y: tagY }}>
+              style={reduced || isMobile ? { opacity: 1, y: 0 } : { opacity: tagOp, y: tagY }}>
               Infrastructure built to scale without limits.
             </motion.p>
 
             <motion.div className={styles.statsRow}
-              style={reduced ? {} : { opacity: statOp, y: statY }}>
+              style={reduced || isMobile ? { opacity: 1, y: 0 } : { opacity: statOp, y: statY }}>
               <div className={styles.stats}>
                 <div className={styles.stat}>
                   <span className={styles.statN}>10</span>

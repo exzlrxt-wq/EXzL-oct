@@ -10,7 +10,7 @@ export default function Loader() {
   const [scan, setScan] = useState(0);
   const scanRef = useRef(null);
   const scanStart = useRef(null);
-  const SCAN_DUR = 900;
+  const SCAN_DUR = 650;
 
   const rafRef = useRef(null);
   const videoTimers = useRef(null);
@@ -105,10 +105,10 @@ export default function Loader() {
               ty: y,
               angle:     Math.random() * Math.PI * 2,
               radius:    Math.max(W, H) * (isMobile ? 0.5 + Math.random() * 0.3 : 0.8 + Math.random() * 0.5),
-              spinSpeed: 0.02  + Math.random() * 0.03,
-              speed:     isMobile ? 0.024 + Math.random() * 0.02 : 0.014 + Math.random() * 0.014,
+              spinSpeed: 0.024 + Math.random() * 0.03,
+              speed:     isMobile ? 0.032 + Math.random() * 0.022 : 0.020 + Math.random() * 0.018,
               progress:  0,
-              delay:     Math.random() * (isMobile ? 18 : 40),
+              delay:     Math.random() * (isMobile ? 12 : 24),
               glyphIdx:  Math.floor(Math.random() * GLYPHS.length),
               isZ:       x > W * 0.42 && x < W * 0.58,
             });
@@ -204,8 +204,8 @@ export default function Loader() {
     if (phase === 0) {
       setPhase(1);
       const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
-      const waitTime = isMobile ? 1800 : 3400;
-      const scanDur  = isMobile ? 650 : SCAN_DUR;
+      const waitTime = isMobile ? 1300 : 2400;
+      const scanDur  = isMobile ? 480 : SCAN_DUR;
 
       const tScan = setTimeout(() => {
         setPhase(2);

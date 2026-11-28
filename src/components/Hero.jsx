@@ -14,8 +14,10 @@ export default function Hero() {
   const transform = useMotionTemplate`translate(-50%, calc(-52% + ${stencilY}px))`;
 
   const [hasPlayed, setHasPlayed] = useState(null);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
+    setIsMobile(window.innerWidth < 768);
     setHasPlayed(sessionStorage.getItem("exzlr_loader_played") === "true");
   }, []);
 
@@ -24,6 +26,12 @@ export default function Hero() {
   const vineY = useTransform(scrollY, [0, 800], [0, -350]);
 
   const introMode = hasPlayed === false;
+  const emDelay   = introMode ? (isMobile ? 1.35 : 2.45) : 0;
+  const emDur     = introMode ? (isMobile ? 0.95 : 1.2) : 0.4;
+  const floatD    = introMode ? (isMobile ? 1.5  : 2.65) : 0;
+  const beyondD   = introMode ? (isMobile ? 1.55 : 2.75) : 0;
+  const subD      = introMode ? (isMobile ? 1.65 : 2.85) : 0;
+  const ctaD      = introMode ? (isMobile ? 1.75 : 2.98) : 0;
 
   return (
     <section
@@ -51,9 +59,9 @@ export default function Hero() {
               className={styles.lineInner}
               initial={introMode ? { opacity: 0 } : false}
               animate={{ opacity: 1 }}
-              transition={{ duration: 2, delay: introMode ? 3.9 : 0, ease: "linear" }}
+              transition={{ duration: emDur, delay: emDelay, ease: "linear" }}
             >
-              <BFloatStr text="EXZLR" delay={introMode ? 4.2 : 0} useGradient={true} />
+              <BFloatStr text="EXZLR" delay={floatD} useGradient={true} />
             </motion.em>
           </span>
           <span className={styles.line}>
@@ -61,9 +69,9 @@ export default function Hero() {
               className={`${styles.lineInner} ${styles.ghost}`}
               initial={introMode ? { y: "110%" } : false}
               animate={{ y: 0 }}
-              transition={{ duration: 1.1, delay: introMode ? 4.5 : 0, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.85, delay: beyondD, ease: [0.16, 1, 0.3, 1] }}
             >
-              <BFloatStr text="Beyond." delay={introMode ? 4.5 : 0} />
+              <BFloatStr text="Beyond." delay={beyondD} />
             </motion.span>
           </span>
         </h1>
@@ -72,7 +80,7 @@ export default function Hero() {
           className={styles.subGrid}
           initial={introMode ? { opacity: 0, y: 28 } : false}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: introMode ? 4.5 : 0, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.7, delay: subD, ease: [0.16, 1, 0.3, 1] }}
         >
           <div />
           <div className={styles.subItem}>
@@ -88,7 +96,7 @@ export default function Hero() {
           className={styles.bottom}
           initial={introMode ? { opacity: 0, y: 28 } : false}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: introMode ? 4.7 : 0, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.7, delay: ctaD, ease: [0.16, 1, 0.3, 1] }}
         >
           <a href="#contact" className={`${styles.cta} h-cta`}>Book a Call →</a>
         </motion.div>

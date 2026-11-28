@@ -71,9 +71,9 @@
   .grid {
     grid-template-columns: 1fr;
   }
-  .section { padding: 72px 18px; }
+  .section { padding: 52px 18px; }
   .stencil { display: none; }
-  .body { margin-top: 1rem; font-size: clamp(13px, 3.5vw, 16px); }
+  .body { margin-top: 1rem; font-size: clamp(14px, 3.5vw, 16px); }
   .heading { font-size: clamp(30px, 9vw, 50px); }
   .card { padding: 1.5rem 1.25rem; }
 }

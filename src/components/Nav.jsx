@@ -58,8 +58,10 @@ export default function Nav() {
   const router = useRouter();
 
   const [hasPlayed, setHasPlayed] = useState(null);
+  const [isMobile, setIsMobile] = useState(false);
   useEffect(() => {
     if (typeof window !== "undefined") {
+      setIsMobile(window.innerWidth < 768);
       setHasPlayed(sessionStorage.getItem("exzlr_loader_played") === "true");
     }
   }, []);
@@ -170,7 +172,7 @@ export default function Nav() {
         key={hasPlayed === null ? "nav-pending" : (hasPlayed ? "nav-played" : "nav-intro")}
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut", delay: hasPlayed ? 0 : 3 }}
+        transition={{ duration: 0.6, ease: "easeOut", delay: hasPlayed ? 0 : (isMobile ? 1.4 : 2.35) }}
         style={{ zIndex: 9001 }} // always above backdrop + menu
       >
         <div className={styles.nRight}>

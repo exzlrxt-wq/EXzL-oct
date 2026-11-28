@@ -379,13 +379,15 @@
   .stickyWrap {
     position: relative !important;
     height: auto !important;
+    overflow: hidden;  /* clip any stray motion transforms */
   }
   .sticky {
     height: auto !important;
-    min-height: 100svh;
-    padding: 80px 18px;
+    min-height: auto;
+    padding: 64px 18px;
     mask-image: none !important;
     -webkit-mask-image: none !important;
+    overflow: hidden;  /* belt + suspenders: clip signal/noNoise x-overflow */
   }
   .sticky::before { display: none; }
   .signal, .noNoise {
@@ -395,6 +397,9 @@
   .collision {
     gap: 0.08em;
     justify-content: center;
+    /* Hard-contain horizontal overflow from animated words */
+    overflow: hidden;
+    width: 100%;
   }
   .lineWrap { width: 90vw; }
   .tagline {

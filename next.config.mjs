@@ -16,6 +16,9 @@ const nextConfig = {
   output: "standalone",
   ...(isMonorepoHoisted ? { turbopack: { root: monorepoRoot } } : {}),
   images: {
+    // Bypass .next/dev/cache/images on local macOS exFAT drives where AppleDouble
+    // ._* sidecar files corrupt Next's cached webp responses in development.
+    unoptimized: process.env.NODE_ENV === "development",
     remotePatterns: [],
   },
 

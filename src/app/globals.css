@@ -292,9 +292,17 @@ section {
 }
 
 /* ══ RESPONSIVE — Mobile ══ */
+@media (max-width: 768px) {
+  /* Improve legibility of subtle olive/muted copy on small mobile screens without altering desktop */
+  :root {
+    --muted: #7b8779;
+    --ink2: rgba(232, 227, 216, 0.65);
+  }
+}
+
 @media (max-width: 600px) {
   section {
-    padding: 72px 18px;
+    padding: 56px 18px;
   }
   .section-header {
     flex-direction: column;
@@ -317,6 +325,6 @@ section {
 
 @media (max-width: 400px) {
   section {
-    padding: 60px 16px;
+    padding: 48px 16px;
   }
 }

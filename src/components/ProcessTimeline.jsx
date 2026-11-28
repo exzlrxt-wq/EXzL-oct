@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform, useSpring, useReducedMotion } from "framer-motion";
 import RevealClip from "./RevealClip";
@@ -15,7 +15,7 @@ const STEPS = [
   { num: "05", label: "Compound",     desc: "Your OS learns, adapts, and compounds returns over time. We don\u2019t hand off — we stay in the loop." },
 ];
 
-function Step({ step, index, total, scrollYProgress }) {
+function Step({ step, index, total, scrollYProgress, isMobile }) {
   const reduced = useReducedMotion();
   const start = 0.1 + (index / total) * 0.7;
   const end   = start + 0.12;
@@ -37,6 +37,25 @@ function Step({ step, index, total, scrollYProgress }) {
     );
   }
 
+  if (isMobile) {
+    return (
+      <motion.div
+        className={styles.step}
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <div className={styles.stepHead}>
+          <span className={styles.stepNum}>{step.num}</span>
+          <h3 className={styles.stepLabel}>{step.label}</h3>
+        </div>
+        <div className={styles.lineTrack}><div className={styles.lineFill} style={{ width: "100%" }} /></div>
+        <p className={styles.stepDesc}>{step.desc}</p>
+      </motion.div>
+    );
+  }
+
   return (
     <motion.div className={styles.step} style={{ opacity, y }}>
       <div className={styles.stepHead}>
@@ -55,6 +74,15 @@ export default function ProcessTimeline() {
   const ref     = useRef(null);
   const reduced = useReducedMotion();
 
+  // Disable entrance slide animation on mobile to prevent off-screen clipping
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth <= 900);
+    check();
+    window.addEventListener("resize", check, { passive: true });
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
   // Outer scroll — drives step reveals
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -68,6 +96,7 @@ export default function ProcessTimeline() {
   });
 
   // Raw X: +120px → 0 over the entrance window, light air-suspension settle (Lenis already smooths scroll)
+  // On mobile this is disabled (isMobile guard) to prevent rightward clipping
   const rawEntranceX = useTransform(entranceP, [0, 1], [120, 0]);
   const entranceX    = useSpring(rawEntranceX, { stiffness: 180, damping: 28, mass: 0.45 });
 
@@ -76,8 +105,8 @@ export default function ProcessTimeline() {
       
       <div className={`stencil ${styles.stencil}`}>PIPELINE</div>
 
-      {/* Entire inner content block sweeps in from the right */}
-      <motion.div style={reduced ? {} : { x: entranceX }}>
+      {/* Entire inner content block sweeps in from the right — disabled on mobile */}
+      <motion.div style={reduced || isMobile ? { x: 0 } : { x: entranceX }}>
         <motion.div
           className={styles.header}
           initial={{ y: 60, opacity: 0 }}
@@ -95,7 +124,7 @@ export default function ProcessTimeline() {
 
         <div className={styles.grid}>
           {STEPS.map((s, i) => (
-            <Step key={s.num} step={s} index={i} total={STEPS.length} scrollYProgress={scrollYProgress} />
+            <Step key={s.num} step={s} index={i} total={STEPS.length} scrollYProgress={scrollYProgress} isMobile={isMobile} />
           ))}
         </div>
       </motion.div>

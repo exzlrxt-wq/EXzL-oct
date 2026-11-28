@@ -42,6 +42,8 @@ export default function GrainOverlay() {
         pointerEvents: "none",
         backgroundRepeat: "repeat",
         backgroundSize: "128px 128px",
+        // Soft-light prevents lifting deep black levels on dark UI videos while keeping film grain on midtones
+        mixBlendMode: "soft-light",
         opacity: 0.028,
       }}
     />

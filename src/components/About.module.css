@@ -128,13 +128,16 @@
 }
 
 @media (max-width: 600px) {
-  .grid { gap: 32px; }
-  .imgWrap { max-width: 100%; }
+  .grid { gap: 28px; }
+  .imgWrap { width: 100%; max-width: 100%; }
+  /* Cap the portrait logo frame so it doesn't eat 900px on mobile */
+  .frame { aspect-ratio: 4 / 3; max-height: 240px; }
   .deco { display: none; }
   .badge { left: 0; bottom: 16px; font-size: 6px; }
-  .section { padding: 72px 18px; }
+  .section { padding: 52px 18px; }
   .stencil { display: none; }
   .heading { font-size: clamp(30px, 9vw, 48px); }
+  .body { font-size: 14px; line-height: 1.65; }
 }
 
 @media (max-width: 400px) {

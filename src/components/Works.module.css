@@ -111,18 +111,8 @@
 }
 
 /* Panning track */
-.track.vid {
-  position: absolute;
-  top: -7%; left: 0;
-  width: 100%; height: 109%;
-  object-fit: cover;
-  object-position: center top;
-  display: block;
-  filter: saturate(0.3) brightness(0.75);
-  transition: filter 0.7s ease, transform 0.9s cubic-bezier(.16,1,.3,1);
-}
 .floatCard:hover .vid {
-  filter: saturate(1.4) brightness(1.05) hue-rotate(35deg) contrast(1.05);
+  filter: saturate(1.4) brightness(1.05) hue-rotate(35deg) contrast(1.08);
   transform: scale(1.06);
 }
 
@@ -170,6 +160,8 @@
   object-fit: cover;
   object-position: center top;
   display: block;
+  filter: contrast(1.06) saturate(1.08);
+  transition: filter 0.6s ease, transform 0.9s cubic-bezier(.16,1,.3,1);
 }
 
 .floatLabel {
@@ -184,20 +176,60 @@
 
 /* Mobile */
 @media (max-width: 900px) {
-  .scrollSection { height: auto !important; }
-  .stickyContainer { position: relative !important; height: auto !important; overflow: visible !important; transform: none !important; }
-  .track { display: flex !important; flex-direction: column !important; position: relative !important; width: 100% !important; transform: none !important; height: auto !important; gap: 40px !important; padding: 40px 20px 80px !important; }
-  .ambientLabel { position: relative !important; left: auto !important; top: auto !important; transform: none !important; padding: 40px 20px 0 !important; }
-  .floatCard { position: relative !important; left: auto !important; top: auto !important; width: 100% !important; transform: none !important; }
+  .scrollSection { height: auto !important; overflow: hidden !important; }
+  .stickyContainer {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: hidden !important;
+    transform: none !important;
+  }
+  /* Hide desktop top/bottom scroll fades on mobile — they darkened the header & last video card */
+  .stickyContainer::before,
+  .stickyContainer::after {
+    display: none !important;
+  }
+  /* Full-width stacked cards, generous spacing so videos breathe */
+  .track {
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+    width: 100% !important;
+    transform: none !important;
+    height: auto !important;
+    gap: 32px !important;
+    padding: 20px 16px 56px !important;
+  }
+  .ambientLabel { position: relative !important; left: auto !important; top: auto !important; transform: none !important; padding: 20px 16px 4px !important; }
+  /* Cards fill the full column width — taller aspect ratio gives videos real visual weight */
+  .floatCard {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    transform: none !important;
+  }
+  .vidWrap {
+    aspect-ratio: 16 / 10;
+    border-radius: 4px;
+    overflow: hidden;
+  }
   .introStencil { display: none !important; }
   .forestBg { display: none !important; }
   .desktopVine { display: none !important; }
 }
 
 @media (max-width: 600px) {
-  .track { gap: 28px !important; padding: 28px 16px 60px !important; }
-  .ambientLabel { padding: 28px 16px 0 !important; }
-  .introTitle { font-size: clamp(40px, 12vw, 72px) !important; margin-bottom: 12px !important; }
+  /* Edge-to-edge full-bleed videos on phones so UI demos look large and clear */
+  .track { gap: 36px !important; padding: 16px 0 48px !important; }
+  .ambientLabel { padding: 16px 16px 8px !important; }
+  .vidWrap { border-radius: 0; }
+  .floatLabel { padding: 12px 16px 0; }
+  .introTitle { font-size: clamp(44px, 13vw, 72px) !important; margin-bottom: 12px !important; }
   .introHint { font-size: 9px !important; }
-  .lTitle { font-size: clamp(14px, 4vw, 22px) !important; }
+  /* Bump card label font to be legible at mobile scale */
+  .lTitle { font-size: clamp(18px, 5.4vw, 26px) !important; }
+  .lNum { font-size: 10px !important; }
+  .lTag { font-size: 9px !important; }
+  .lMeta { font-size: 9px !important; }
 }

@@ -330,6 +330,22 @@
 }
 
 @media (max-width: 768px) {
+  /* Compact mobile bar + subtle dark pill behind hamburger so it never merges with scrolled text */
+  .nav {
+    padding: 14px 18px;
+    background: linear-gradient(to bottom, rgba(11,10,9,0.9) 0%, rgba(11,10,9,0) 100%);
+    pointer-events: none;
+  }
+  .trigger {
+    pointer-events: auto;
+    background: rgba(11, 10, 9, 0.85);
+    border: 1px solid rgba(232, 227, 216, 0.1);
+    border-radius: 4px;
+    width: 42px;
+    height: 34px;
+    padding: 8px 9px;
+    backdrop-filter: blur(8px);
+  }
   .navLink { display: none; }
   .clock { display: none; }
   .fmTitle {

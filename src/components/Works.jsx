@@ -34,7 +34,7 @@ function ProjectCard({ work, index, scrollYProgress, videoActive, reduced }) {
   return (
     <motion.div
       className={styles.floatCard}
-      style={{ left: work.pos.left, top: work.pos.top, width: work.pos.width, y: cardY, rotate }}
+      style={reduced ? { y: 0, rotate: 0 } : { left: work.pos.left, top: work.pos.top, width: work.pos.width, y: cardY, rotate }}
     >
       <div className={styles.vidWrap}>
         <SmartVideo src={work.video} className={styles.vid} active={videoActive} />
@@ -92,14 +92,16 @@ export default function Works() {
   // Single coordinator computes which desktop cards are near viewport instead of 12 per-card listeners
   const [activeMask, setActiveMask] = useState(0);
   const [isDesktop, setIsDesktop] = useState(true);
+  const isDesktopRef = useRef(true);
   const prevMaskRef = useRef(0);
 
   const evaluateVisibleCards = () => {
-    if (typeof window === "undefined" || window.innerWidth <= 900 || reduced) {
-      setIsDesktop(false);
-      return;
+    const nextIsDesktop = typeof window !== "undefined" && window.innerWidth > 900 && !reduced;
+    if (isDesktopRef.current !== nextIsDesktop) {
+      isDesktopRef.current = nextIsDesktop;
+      setIsDesktop(nextIsDesktop);
     }
-    setIsDesktop(true);
+    if (!nextIsDesktop) return;
     const p = scrollYProgress.get();
     const trackX = panX.get();
     let mask = 0;
@@ -128,14 +130,16 @@ export default function Works() {
   useMotionValueEvent(scrollYProgress, "change", evaluateVisibleCards);
   useMotionValueEvent(panX, "change", evaluateVisibleCards);
 
+  const staticMobile = reduced || !isDesktop;
+
   return (
     <section ref={ref} id="work" className={styles.scrollSection}>
-      <motion.div className={styles.stickyContainer} style={reduced ? {} : { y: containerY }}>
+      <motion.div className={styles.stickyContainer} style={staticMobile ? { y: 0 } : { y: containerY }}>
 
         {/* forest background */}
         <motion.div
           className={styles.forestBg}
-          style={reduced ? { position: "absolute" } : { position: "absolute", x: bgX }}
+          style={staticMobile ? { position: "absolute", x: 0 } : { position: "absolute", x: bgX }}
           aria-hidden="true"
         >
           <Image
@@ -153,7 +157,7 @@ export default function Works() {
         <motion.div 
           className={styles.introStencil} 
           aria-hidden="true"
-          style={reduced ? {} : { x: stencilX }}
+          style={staticMobile ? { x: 0 } : { x: stencilX }}
         >
           DEPLOY
         </motion.div>
@@ -161,7 +165,7 @@ export default function Works() {
         {/* archive label */}
         <motion.div
           className={styles.ambientLabel}
-          style={reduced ? {} : { x: labelX }}
+          style={staticMobile ? { x: 0 } : { x: labelX }}
         >
           <span className="section-label" style={{ marginBottom:16 }}>Live Deployments · 2020—Present</span>
           <div className={styles.introTitle}>The<br /><em>Stack.</em></div>
@@ -169,7 +173,7 @@ export default function Works() {
         </motion.div>
 
         {/* panning track on desktop */}
-        <motion.div className={styles.track} style={{ x: reduced ? 0 : x }}>
+        <motion.div className={styles.track} style={{ x: staticMobile ? 0 : x }}>
           {works.map((w, idx) => (
             <ProjectCard
               key={w.num}
@@ -177,7 +181,7 @@ export default function Works() {
               index={idx}
               scrollYProgress={scrollYProgress}
               videoActive={isDesktop ? Boolean(activeMask & (1 << idx)) : undefined}
-              reduced={reduced}
+              reduced={staticMobile}
             />
           ))}
 

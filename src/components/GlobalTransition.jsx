@@ -69,7 +69,7 @@ export default function GlobalTransition() {
         } catch (err) {
           window.location.href = href;
         }
-      }, 500);
+      }, 280);
     };
 
     document.addEventListener("click", handleClick);
@@ -83,7 +83,7 @@ export default function GlobalTransition() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.4, ease: "easeInOut" }}
+          transition={{ duration: 0.28, ease: "easeInOut" }}
           style={{
             position: "fixed",
             inset: 0,

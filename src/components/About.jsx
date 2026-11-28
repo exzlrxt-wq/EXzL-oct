@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import styles from "./About.module.css";
@@ -10,6 +10,15 @@ const skills = ["Workflow Automation", "CRM Systems", "Billing & Revenue", "Web 
 
 export default function About() {
   const containerRef = useRef(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Disable vertical image parallax on stacked mobile layout so it doesn't create a dead gap
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth <= 1000);
+    check();
+    window.addEventListener("resize", check, { passive: true });
+    return () => window.removeEventListener("resize", check);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -32,15 +41,15 @@ export default function About() {
           className={styles.imgWrap}
           initial={{ x: -32, opacity: 0 }}
           whileInView={{ x: 0, opacity: 1 }}
-          viewport={{ once: true, margin: "-80px" }}
+          viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
         >
-          <motion.div style={{ y: imgY }} className={styles.frame}>
+          <motion.div style={isMobile ? { y: 0 } : { y: imgY }} className={styles.frame}>
             <Image
               src="/exzlr-logo-main.webp"
               alt="EXZLR Logo"
               fill
-              sizes="(max-width: 1000px) 400px, 440px"
+              sizes="(max-width: 600px) 100vw, (max-width: 1000px) 400px, 440px"
               loading="lazy"
               style={{ objectFit: 'contain', padding: '2rem', backgroundColor: '#0e0d0b' }}
             />
