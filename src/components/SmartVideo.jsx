@@ -5,12 +5,15 @@ import { useEffect, useRef, useState } from "react";
 /**
  * Viewport-aware video player that avoids downloading/decoding all 6 portfolio
  * videos concurrently on initial page load while still pre-buffering ahead of entry.
- * Once loaded, it preserves its buffer and simply pauses when off-screen.
+ * On desktop (`releaseWhenIdle=false`), preserves buffer once loaded and pauses off-screen.
+ * On mobile (`releaseWhenIdle=true`), keeps at most one hardware video decoder open by
+ * showing the crisp WebP poster image until the card enters center focus.
  */
-export default function SmartVideo({ src, poster, className, active }) {
+export default function SmartVideo({ src, poster, className, active, releaseWhenIdle = false, eagerPoster = false }) {
   const videoRef = useRef(null);
   const [ioActive, setIoActive] = useState(false);
   const [hasLoaded, setHasLoaded] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
 
   const useIo = active === undefined;
   const isActive = useIo ? ioActive : active;
@@ -33,6 +36,10 @@ export default function SmartVideo({ src, poster, className, active }) {
   }, [useIo]);
 
   useEffect(() => {
+    if (releaseWhenIdle) {
+      if (!isActive) setVideoReady(false);
+      return;
+    }
     const el = videoRef.current;
     if (!el) return;
 
@@ -45,7 +52,45 @@ export default function SmartVideo({ src, poster, className, active }) {
     } else if (hasLoaded) {
       el.pause();
     }
-  }, [isActive, hasLoaded]);
+  }, [isActive, hasLoaded, releaseWhenIdle]);
+
+  if (releaseWhenIdle) {
+    return (
+      <>
+        {resolvedPoster && (
+          <img
+            src={resolvedPoster}
+            alt=""
+            aria-hidden="true"
+            className={className}
+            loading={eagerPoster ? "eager" : "lazy"}
+            decoding="async"
+          />
+        )}
+        {isActive && (
+          <video
+            ref={videoRef}
+            src={src}
+            poster={resolvedPoster}
+            className={className}
+            autoPlay
+            muted
+            loop
+            playsInline
+            disablePictureInPicture
+            disableRemotePlayback
+            preload="auto"
+            onPlaying={() => setVideoReady(true)}
+            style={{
+              opacity: videoReady ? 1 : 0,
+              transition: "opacity 0.22s ease",
+              zIndex: 1,
+            }}
+          />
+        )}
+      </>
+    );
+  }
 
   const shouldAttachSrc = hasLoaded || isActive;
 

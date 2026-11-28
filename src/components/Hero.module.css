@@ -276,6 +276,11 @@
     padding: 96px 20px 44px;
     min-height: auto;
   }
+  .botPalm,
+  .botVine,
+  .botBird {
+    filter: none !important;
+  }
   .botPalm {
     width: clamp(190px, 60vw, 280px);
     top: -4%;

@@ -174,22 +174,14 @@
 .lTitle{ font-family:var(--serif); font-size:clamp(15px,1.8vw,28px); font-weight:700; line-height:1.0; letter-spacing:-.018em; color:var(--ink); margin:0 0 4px; }
 .lMeta { font-family:var(--mono); font-size:8px; text-transform:uppercase; letter-spacing:.14em; color:rgba(232,227,216,.35); }
 
-.vidParallaxInner {
-  position: relative;
-  width: 108%;
-  height: 100%;
-  left: -4%;
-  will-change: transform;
-}
-
 .mobileProgressWrap {
   display: none;
 }
 
-/* Mobile & Portrait Tablet — Sticky Vertical-to-Horizontal Axis-Change Stage */
+/* Mobile & Portrait Tablet — 3D Axis-Change Parallax Stage */
 @media (max-width: 900px) {
   .scrollSection {
-    height: 300vh !important;
+    height: 235vh !important;
     overflow-x: clip !important;
     overflow-y: visible !important;
   }
@@ -202,23 +194,31 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 74px 0 28px;
+    padding: clamp(74px, 9.5vh, 88px) 0 max(22px, env(safe-area-inset-bottom, 22px));
+    will-change: auto;
   }
   /* Hide desktop top/bottom scroll fades on mobile */
   .stickyContainer::before,
   .stickyContainer::after {
     display: none !important;
   }
+  .mobileAura {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 76% 44% at 50% 50%, rgba(95, 138, 107, 0.14) 0%, rgba(19, 42, 27, 0.06) 46%, transparent 72%);
+    pointer-events: none;
+    z-index: 0;
+  }
   .forestBg {
     display: block !important;
     width: 124% !important;
-    opacity: 0.08;
+    opacity: 0.075;
   }
   .introStencil {
     display: block !important;
     right: auto;
     left: 50%;
-    top: 48%;
+    top: 50%;
     font-size: clamp(92px, 24vw, 180px);
     -webkit-text-stroke: 1px rgba(232,227,216,.045);
   }
@@ -229,24 +229,40 @@
     transform: none !important;
     padding: 0 24px !important;
     z-index: 4;
+    will-change: transform;
   }
   .introTitle {
-    font-size: clamp(38px, 8.5vw, 56px) !important;
-    margin: 6px 0 10px !important;
+    font-size: clamp(36px, 8vw, 52px) !important;
+    margin: 4px 0 6px !important;
+    line-height: 0.94;
   }
-  /* Horizontal track gliding across the stage */
+  .introTitle br {
+    display: none;
+  }
+  .mobileStage {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    perspective: 1100px;
+    transform-style: preserve-3d;
+    position: relative;
+    z-index: 3;
+    min-height: 0;
+  }
+  /* Horizontal 3D track gliding across the stage */
   .track {
     position: relative !important;
     top: auto !important;
     left: auto !important;
     height: auto !important;
-    flex: 1;
     display: flex !important;
     flex-direction: row !important;
     align-items: center;
     gap: 6vw;
     padding: 0 14vw !important;
     width: max-content !important;
+    transform-style: preserve-3d;
     z-index: 3;
   }
   .floatCard {
@@ -255,30 +271,142 @@
     top: auto !important;
     flex: 0 0 72vw;
     width: 72vw !important;
+    cursor: auto;
+    border-radius: 6px;
+    background: rgba(15, 14, 12, 0.92);
+    border: 1px solid rgba(232, 227, 216, 0.08);
+    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.62);
+    overflow: hidden;
+    transform-style: preserve-3d;
     will-change: transform, opacity;
   }
-  .vidWrap {
-    aspect-ratio: 16 / 10;
-    border-radius: 6px;
+  .floatCardFocused {
+    border-color: rgba(108, 209, 134, 0.34);
+    box-shadow: 0 26px 56px rgba(0, 0, 0, 0.72), 0 0 28px rgba(95, 138, 107, 0.14);
+  }
+  .mobileCardChrome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 28px;
+    padding: 0 12px;
+    border-bottom: 1px solid rgba(232, 227, 216, 0.07);
+    background: rgba(18, 17, 14, 0.95);
     overflow: hidden;
-    border: 1px solid rgba(232, 227, 216, 0.09);
-    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+  }
+  .mobileCardIndex {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    color: var(--ink);
+    display: inline-block;
+    will-change: transform;
+  }
+  .mobileCardSlash {
+    color: rgba(232, 227, 216, 0.35);
+  }
+  .mobileCardDot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(232, 227, 216, 0.18);
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .mobileCardDotLive {
+    background: #6cd186;
+    box-shadow: 0 0 8px rgba(108, 209, 134, 0.75);
+  }
+  .vidWrap {
+    /* Clean 16:9 viewport trims ~5.8% Safari URL bar cleanly with zero horizontal UI crop */
+    aspect-ratio: 16 / 9;
+    border-radius: 0;
+    overflow: hidden;
+    background: #0d0c0b;
+  }
+  .vid {
+    top: -5.8% !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 106% !important;
+    object-fit: cover;
+    object-position: center top;
+    /* Strip GPU contrast/saturate filter shader on mobile for 60fps video compositing */
+    filter: none !important;
+    transition: none !important;
   }
   .desktopVine { display: none !important; }
 
+  /* Parallax precision tick ruler */
+  .mobileRulerWrap {
+    width: 100%;
+    height: 14px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 4;
+    mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
+  }
+  .mobileRulerTrack {
+    width: 240vw;
+    height: 100%;
+    background-image:
+      repeating-linear-gradient(to right, rgba(232, 227, 216, 0.24) 0 1px, transparent 1px 48px),
+      repeating-linear-gradient(to right, rgba(232, 227, 216, 0.09) 0 1px, transparent 1px 12px);
+    background-size: 100% 100%, 100% 6px;
+    background-position: left bottom, left bottom;
+    background-repeat: repeat-x;
+    will-change: transform;
+  }
+
   .mobileProgressWrap {
     display: flex;
-    align-items: center;
-    gap: 14px;
+    flex-direction: column;
+    gap: 10px;
     padding: 0 24px;
     position: relative;
     z-index: 4;
+  }
+  .mobileProgressSegments {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+  }
+  .mobileSegmentBtn {
+    background: transparent;
+    border: none;
+    padding: 6px 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    outline: none;
+  }
+  .mobileSegmentBtn:focus-visible .mobileSegmentPill {
+    outline: 1px solid #6cd186;
+    outline-offset: 3px;
+  }
+  .mobileSegmentPill {
+    width: 100%;
+    height: 2px;
+    border-radius: 1px;
+    background: rgba(232, 227, 216, 0.14);
+    transition: background-color 0.22s ease, transform 0.22s ease;
+  }
+  .mobileSegmentActive .mobileSegmentPill {
+    background: #6cd186;
+    box-shadow: 0 0 8px rgba(108, 209, 134, 0.45);
+    transform: scaleY(1.5);
+  }
+  .mobileProgressTrackWrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
   .mobileCounter {
     font-family: var(--mono);
     font-size: 10px;
     letter-spacing: .16em;
-    color: var(--acid);
+    color: #6cd186;
     min-width: 18px;
   }
   .mobileCounterTotal {
@@ -292,7 +420,7 @@
   .mobileProgressTrack {
     flex: 1;
     height: 1px;
-    background: rgba(232, 227, 216, 0.12);
+    background: rgba(232, 227, 216, 0.10);
     overflow: hidden;
     position: relative;
   }
@@ -301,30 +429,35 @@
     height: 100%;
     background: var(--acid);
     transform-origin: left center;
-    box-shadow: 0 0 8px var(--acid);
   }
 }
 
 @media (max-width: 640px) {
   .scrollSection {
-    height: 290vh !important;
+    height: 230vh !important;
+  }
+  .stickyContainer {
+    padding: 74px 0 max(20px, env(safe-area-inset-bottom, 20px));
   }
   .ambientLabel { padding: 0 18px !important; }
-  .introTitle { font-size: clamp(36px, 11vw, 50px) !important; margin: 4px 0 8px !important; }
+  .introTitle { font-size: clamp(34px, 10.5vw, 46px) !important; margin: 2px 0 4px !important; }
   .introHint { font-size: 9px !important; }
-  /* Phones: 86vw card + 4vw gap + 7vw edge padding -> next video peeks cleanly from side */
+  /* Phones: 88vw card + 4vw gap + 6vw padding => 92vw step, 460vw max pan, crisp edge peek */
   .track {
     gap: 4vw !important;
-    padding: 0 7vw !important;
+    padding: 0 6vw !important;
   }
   .floatCard {
-    flex: 0 0 86vw;
-    width: 86vw !important;
+    flex: 0 0 88vw;
+    width: 88vw !important;
+    border-radius: 5px;
   }
-  .vidWrap {
-    border-radius: 4px;
+  .mobileCardChrome {
+    height: 26px;
+    padding: 0 10px;
   }
   .mobileProgressWrap {
     padding: 0 18px;
+    gap: 8px;
   }
 }

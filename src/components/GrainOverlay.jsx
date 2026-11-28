@@ -1,13 +1,25 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Pre-bake a tiny 128x128 film-grain tile once on mount instead of running
 // a full-viewport SVG feTurbulence filter over every composited frame.
+// Skip on mobile/coarse-pointer viewports so fullscreen soft-light blending never slows touch scroll or 60fps video.
 export default function GrainOverlay() {
   const ref = useRef(null);
+  const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
+    const isMobileOrCoarse =
+      typeof window !== "undefined" &&
+      window.matchMedia("(max-width: 900px), (pointer: coarse)").matches;
+    if (!isMobileOrCoarse) {
+      setEnabled(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!enabled) return;
     const el = ref.current;
     if (!el) return;
 
@@ -29,7 +41,9 @@ export default function GrainOverlay() {
     }
     ctx.putImageData(img, 0, 0);
     el.style.backgroundImage = `url("${canvas.toDataURL("image/png")}")`;
-  }, []);
+  }, [enabled]);
+
+  if (!enabled) return null;
 
   return (
     <div

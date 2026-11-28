@@ -1,8 +1,9 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform, useSpring, useMotionValueEvent, useReducedMotion } from "framer-motion";
 import SmartVideo from "./SmartVideo";
+import { useLenis } from "./LenisContext";
 import styles from "./Works.module.css";
 
 const works = [
@@ -43,142 +44,50 @@ function ProjectCard({ work, index, scrollYProgress, videoActive, reduced }) {
   );
 }
 
-/* Mobile axis-change card — depth scale, diagonal parallax, tilt, and inner window-parallax */
-function MobileProjectCard({ work, index, total, mobileProgress, videoActive, reduced }) {
-  const center = index / Math.max(1, total - 1);
-  const span = 0.25;
-
-  const scale = useTransform(
-    mobileProgress,
-    [center - span, center, center + span],
-    [0.9, 1, 0.9],
-  );
-  const opacity = useTransform(
-    mobileProgress,
-    [center - span, center, center + span],
-    [0.45, 1, 0.45],
-  );
-  const y = useTransform(
-    mobileProgress,
-    [center - span, center, center + span],
-    [work.dir * 26, 0, work.dir * -18],
-  );
-  const rotate = useTransform(
-    mobileProgress,
-    [center - span, center, center + span],
-    [work.dir * 2.2, 0, work.dir * -1.8],
-  );
-  const innerX = useTransform(
-    mobileProgress,
-    [center - span, center, center + span],
-    ["3.5%", "0%", "-3.5%"],
-  );
-
-  return (
-    <motion.div
-      className={styles.floatCard}
-      style={reduced ? undefined : { scale, opacity, y, rotate }}
-    >
-      <div className={styles.vidWrap}>
-        <motion.div
-          className={styles.vidParallaxInner}
-          style={reduced ? undefined : { x: innerX }}
-        >
-          <SmartVideo src={work.video} className={styles.vid} active={videoActive} />
-        </motion.div>
-      </div>
-    </motion.div>
-  );
-}
-
 const CARD_BOUNDS = works.map((w) => ({
   left: parseFloat(w.pos.left),
   width: parseFloat(w.pos.width),
 }));
 
-export default function Works() {
-  const ref     = useRef(null);
-  const reduced = useReducedMotion();
+/* Laptop & iPad (> 900px) — preserved verbatim */
+function DesktopWorks({ reduced }) {
+  const ref = useRef(null);
 
-  // 'start end' → 'end start' tracks full section journey through viewport
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-
-  // Light air-suspension spring: Lenis already smooths scroll, so keep mass light for responsive glide
   const SP = { stiffness: 165, damping: 26, mass: 0.45 };
 
-  /* horizontal pan — fills most of the scroll window */
   const rawX = useTransform(scrollYProgress, [0, 0.28, 0.82], [0, 0, -380]);
   const panX = useSpring(rawX, SP);
   const x    = useTransform(panX, v => `${v}vw`);
 
-  /* label enters, settles, then parallaxes out */
   const rawLabelX = useTransform(scrollYProgress, [0, 0.28, 0.82], ["-10vw", "10vw", "-150vw"]);
   const labelX = useSpring(rawLabelX, SP);
 
-  /* forestBg enters from left, stays, then scrolls out to the left as vine approaches */
   const rawBgX = useTransform(scrollYProgress, [0, 0.28, 0.55, 0.82], ["-15vw", "0vw", "0vw", "-100vw"]);
   const bgX = useSpring(rawBgX, SP);
 
-  /* WORK stencil enters from deeper left, stays, then scrolls out with the vine */
   const rawStencilX = useTransform(scrollYProgress, [0, 0.28, 0.55, 0.82], ["-30vw", "0vw", "0vw", "-120vw"]);
   const stencilX = useSpring(rawStencilX, SP);
 
-  /* Diagonal exit — vertical slide starts at 0.82 while still sticky */
   const rawContainerY = useTransform(scrollYProgress, [0.82, 1.0], ["0vh", "-110vh"]);
   const containerY = useSpring(rawContainerY, SP);
 
   const vineY = useTransform(scrollYProgress, [0.75, 1], [50, -150]);
 
-  // Mobile vertical-to-horizontal axis-change scroll (active when viewport <= 900px)
-  const { scrollYProgress: mobileRawP } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const mobileP = useSpring(mobileRawP, { stiffness: 185, damping: 28, mass: 0.4 });
-  const isPhoneRef = useRef(true);
-  const [mobileActiveIdx, setMobileActiveIdx] = useState(0);
-  const prevMobileIdxRef = useRef(0);
-
-  const mobileX = useTransform(mobileP, (p) => `${p * (isPhoneRef.current ? -450 : -390)}vw`);
-  const mobileBgX = useTransform(mobileP, [0, 1], ["0vw", "-18vw"]);
-  const mobileStencilX = useTransform(mobileP, [0, 1], ["12vw", "-42vw"]);
-  const mobileLabelY = useTransform(mobileP, [0, 0.15, 1], [0, -6, -12]);
-
-  // Single coordinator computes which cards are active/buffered instead of per-card listeners
   const [activeMask, setActiveMask] = useState(0);
-  const [isDesktop, setIsDesktop] = useState(true);
-  const isDesktopRef = useRef(true);
   const prevMaskRef = useRef(0);
 
   const evaluateVisibleCards = () => {
-    const w = typeof window !== "undefined" ? window.innerWidth : 1200;
-    const nextIsDesktop = w > 900 && !reduced;
-    isPhoneRef.current = w <= 640;
-    if (isDesktopRef.current !== nextIsDesktop) {
-      isDesktopRef.current = nextIsDesktop;
-      setIsDesktop(nextIsDesktop);
-    }
-
+    const p = scrollYProgress.get();
+    const trackX = panX.get();
     let mask = 0;
-    if (nextIsDesktop) {
-      const p = scrollYProgress.get();
-      const trackX = panX.get();
-      if (p >= 0.08 && p <= 0.92) {
-        for (let i = 0; i < CARD_BOUNDS.length; i++) {
-          const screenLeft = CARD_BOUNDS[i].left + trackX;
-          const screenRight = screenLeft + CARD_BOUNDS[i].width;
-          if (screenRight > -35 && screenLeft < 145) {
-            mask |= 1 << i;
-          }
+    if (p >= 0.08 && p <= 0.92) {
+      for (let i = 0; i < CARD_BOUNDS.length; i++) {
+        const screenLeft = CARD_BOUNDS[i].left + trackX;
+        const screenRight = screenLeft + CARD_BOUNDS[i].width;
+        if (screenRight > -35 && screenLeft < 145) {
+          mask |= 1 << i;
         }
-      }
-    } else {
-      const mp = mobileP.get();
-      const activeIdx = Math.min(works.length - 1, Math.max(0, Math.round(mp * (works.length - 1))));
-      if (activeIdx !== prevMobileIdxRef.current) {
-        prevMobileIdxRef.current = activeIdx;
-        setMobileActiveIdx(activeIdx);
-      }
-      // Keep current card and immediate neighbors buffered for instant glide
-      for (let i = Math.max(0, activeIdx - 1); i <= Math.min(works.length - 1, activeIdx + 1); i++) {
-        mask |= 1 << i;
       }
     }
     if (mask !== prevMaskRef.current) {
@@ -189,25 +98,19 @@ export default function Works() {
 
   useEffect(() => {
     evaluateVisibleCards();
-    window.addEventListener("resize", evaluateVisibleCards, { passive: true });
-    return () => window.removeEventListener("resize", evaluateVisibleCards);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reduced]);
+  }, []);
 
   useMotionValueEvent(scrollYProgress, "change", evaluateVisibleCards);
   useMotionValueEvent(panX, "change", evaluateVisibleCards);
-  useMotionValueEvent(mobileP, "change", evaluateVisibleCards);
-
-  const staticDesktop = reduced || !isDesktop;
 
   return (
     <section ref={ref} id="work" className={styles.scrollSection}>
-      <motion.div className={styles.stickyContainer} style={staticDesktop ? undefined : { y: containerY }}>
+      <motion.div className={styles.stickyContainer} style={reduced ? undefined : { y: containerY }}>
 
-        {/* forest background */}
         <motion.div
           className={styles.forestBg}
-          style={reduced ? { position: "absolute" } : { position: "absolute", x: isDesktop ? bgX : mobileBgX }}
+          style={reduced ? { position: "absolute" } : { position: "absolute", x: bgX }}
           aria-hidden="true"
         >
           <Image
@@ -221,48 +124,33 @@ export default function Works() {
           />
         </motion.div>
 
-        {/* WORK stencil */}
-        <motion.div 
-          className={styles.introStencil} 
+        <motion.div
+          className={styles.introStencil}
           aria-hidden="true"
-          style={reduced ? undefined : (isDesktop ? { x: stencilX } : { x: mobileStencilX, y: "-50%" })}
+          style={reduced ? undefined : { x: stencilX }}
         >
           DEPLOY
         </motion.div>
 
-        {/* archive label */}
         <motion.div
           className={styles.ambientLabel}
-          style={reduced ? undefined : (isDesktop ? { x: labelX } : { y: mobileLabelY })}
+          style={reduced ? undefined : { x: labelX }}
         >
           <span className="section-label" style={{ marginBottom: 12 }}>Live Deployments · 2020—Present</span>
           <div className={styles.introTitle}>The<br /><em>Stack.</em></div>
           <p className={styles.introHint}>Scroll to explore →</p>
         </motion.div>
 
-        {/* panning track — horizontal scroll on both desktop & mobile axis-change stage */}
-        <motion.div className={styles.track} style={reduced ? undefined : { x: isDesktop ? x : mobileX }}>
+        <motion.div className={styles.track} style={reduced ? undefined : { x }}>
           {works.map((w, idx) => (
-            isDesktop ? (
-              <ProjectCard
-                key={w.id}
-                work={w}
-                index={idx}
-                scrollYProgress={scrollYProgress}
-                videoActive={Boolean(activeMask & (1 << idx))}
-                reduced={Boolean(reduced)}
-              />
-            ) : (
-              <MobileProjectCard
-                key={w.id}
-                work={w}
-                index={idx}
-                total={works.length}
-                mobileProgress={mobileP}
-                videoActive={Boolean(activeMask & (1 << idx))}
-                reduced={Boolean(reduced)}
-              />
-            )
+            <ProjectCard
+              key={w.id}
+              work={w}
+              index={idx}
+              scrollYProgress={scrollYProgress}
+              videoActive={Boolean(activeMask & (1 << idx))}
+              reduced={Boolean(reduced)}
+            />
           ))}
 
           <motion.div
@@ -283,21 +171,300 @@ export default function Works() {
           </motion.div>
         </motion.div>
 
-        {/* Mobile bottom axis-progress rail */}
-        {!isDesktop && (
-          <div className={styles.mobileProgressWrap} aria-hidden="true">
-            <span className={styles.mobileCounter}>{String(mobileActiveIdx + 1).padStart(2, "0")}</span>
-            <div className={styles.mobileProgressTrack}>
-              <motion.div
-                className={styles.mobileProgressFill}
-                style={{ scaleX: reduced ? 1 : mobileP }}
-              />
-            </div>
-            <span className={styles.mobileCounterTotal}>0{works.length}</span>
-          </div>
-        )}
-
       </motion.div>
     </section>
+  );
+}
+
+function lerpVal(a, b, t) {
+  return a + (b - a) * t;
+}
+
+/* Clamp card transform breakpoints strictly into [0, 1] so WAAPI ScrollTimeline never receives out-of-range offsets */
+function buildClampedCurve(center, span, vBefore, vCenter, vAfter) {
+  const eps = 1e-4;
+  const inputs = [];
+  const outputs = [];
+  const lo = center - span;
+  const hi = center + span;
+
+  if (center <= eps) {
+    inputs.push(0);
+    outputs.push(vCenter);
+  } else if (lo <= eps) {
+    const t = -lo / span;
+    inputs.push(0, center);
+    outputs.push(lerpVal(vBefore, vCenter, t), vCenter);
+  } else {
+    inputs.push(0, lo, center);
+    outputs.push(vBefore, vBefore, vCenter);
+  }
+
+  if (center < 1 - eps) {
+    if (hi >= 1 - eps) {
+      const t = (1 - center) / span;
+      inputs.push(1);
+      outputs.push(lerpVal(vCenter, vAfter, t));
+    } else {
+      inputs.push(hi, 1);
+      outputs.push(vAfter, vAfter);
+    }
+  }
+  return [inputs, outputs];
+}
+
+/* Mobile 3D perspective card — pure compositor transforms directly driven by touch scroll */
+const MobileProjectCard = memo(function MobileProjectCard({
+  work,
+  index,
+  total,
+  scrollYProgress,
+  isFocused,
+  reduced,
+}) {
+  const center = index / Math.max(1, total - 1);
+  const span = 0.24;
+
+  const [scaleIn, scaleOut] = buildClampedCurve(center, span, 0.80, 1, 0.80);
+  const [opIn, opOut] = buildClampedCurve(center, span, 0.52, 1, 0.52);
+  const [yIn, yOut] = buildClampedCurve(center, span, work.dir * -54, work.dir * 10, work.dir * 62);
+  const [ryIn, ryOut] = buildClampedCurve(center, span, 22, 0, -22);
+  const [rzIn, rzOut] = buildClampedCurve(center, span, work.dir * -4, 0, work.dir * 4.5);
+  const [bxIn, bxOut] = buildClampedCurve(center, span, -8, 0, 8);
+
+  const scale = useTransform(scrollYProgress, scaleIn, scaleOut);
+  const opacity = useTransform(scrollYProgress, opIn, opOut);
+  const y = useTransform(scrollYProgress, yIn, yOut);
+  const rotateY = useTransform(scrollYProgress, ryIn, ryOut);
+  const rotateZ = useTransform(scrollYProgress, rzIn, rzOut);
+  const badgeX = useTransform(scrollYProgress, bxIn, bxOut);
+
+  return (
+    <motion.div
+      className={`${styles.floatCard} ${isFocused ? styles.floatCardFocused : ""}`}
+      style={reduced ? undefined : { scale, opacity, y, rotateY, rotateZ }}
+    >
+      <div className={styles.mobileCardChrome}>
+        <motion.span
+          className={styles.mobileCardIndex}
+          style={reduced ? undefined : { x: badgeX }}
+        >
+          {work.id} <span className={styles.mobileCardSlash}>/ 0{total}</span>
+        </motion.span>
+        <span className={`${styles.mobileCardDot} ${isFocused ? styles.mobileCardDotLive : ""}`} />
+      </div>
+      <div className={styles.vidWrap}>
+        <SmartVideo
+          src={work.video}
+          className={styles.vid}
+          active={isFocused}
+          releaseWhenIdle
+          eagerPoster={index < 2}
+        />
+      </div>
+    </motion.div>
+  );
+});
+
+/* Isolated progress bar + tap-to-jump pills — updates active pill without re-rendering video deck */
+function MobileProgressRail({ scrollYProgress, activeIdx, total, onSelectCard, reduced }) {
+  return (
+    <div className={styles.mobileProgressWrap}>
+      <div className={styles.mobileProgressSegments} role="tablist" aria-label="Deployment showcase slides">
+        {works.map((w, i) => (
+          <button
+            key={w.id}
+            type="button"
+            role="tab"
+            aria-selected={i === activeIdx}
+            aria-label={`Jump to showcase ${w.id}`}
+            onClick={() => onSelectCard(i)}
+            className={`${styles.mobileSegmentBtn} ${i === activeIdx ? styles.mobileSegmentActive : ""}`}
+          >
+            <span className={styles.mobileSegmentPill} />
+          </button>
+        ))}
+      </div>
+      <div className={styles.mobileProgressTrackWrap} aria-hidden="true">
+        <span className={styles.mobileCounter}>{String(activeIdx + 1).padStart(2, "0")}</span>
+        <div className={styles.mobileProgressTrack}>
+          <motion.div
+            className={styles.mobileProgressFill}
+            style={{ scaleX: reduced ? 1 : scrollYProgress }}
+          />
+        </div>
+        <span className={styles.mobileCounterTotal}>0{total}</span>
+      </div>
+    </div>
+  );
+}
+
+/* Mobile (< 900px) — 0-spring sticky vertical-to-horizontal 3D parallax showcase */
+function MobileWorks({ reduced }) {
+  const ref = useRef(null);
+  const lenis = useLenis();
+  const isPhoneRef = useRef(true);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const prevIdxRef = useRef(0);
+
+  // Sticky pan window (`start start` -> `end end`) + pre-lock entrance (`start end` -> `start start`)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const { scrollYProgress: enterP } = useScroll({ target: ref, offset: ["start end", "start start"] });
+
+  // Magnetic dwell stops: brisk glide between cards + subtle settle at each card center (strictly monotonic)
+  const panVw = useTransform(
+    scrollYProgress,
+    [0, 0.03, 0.17, 0.23, 0.37, 0.43, 0.57, 0.63, 0.77, 0.83, 0.97, 1],
+    [0, 0.015, 0.185, 0.215, 0.385, 0.415, 0.585, 0.615, 0.785, 0.815, 0.985, 1],
+  );
+
+  // Combined entrance axis-handoff + horizontal pan — instant direct scroll tracking (zero spring lag)
+  const trackX = useTransform([panVw, enterP], ([norm, ep]) => {
+    const maxPan = isPhoneRef.current ? -460 : -390;
+    const enterDriftVw = (1 - Math.min(1, Math.max(0, ep))) * 14;
+    return `${norm * maxPan + enterDriftVw}vw`;
+  });
+  const trackEnterY = useTransform(enterP, [0, 1], [34, 0]);
+
+  const bgX = useTransform(scrollYProgress, [0, 1], ["-2vw", "-18vw"]);
+  const stencilX = useTransform(scrollYProgress, [0, 1], ["16vw", "-54vw"]);
+  const rulerX = useTransform(scrollYProgress, [0, 1], ["0vw", "-110vw"]);
+  const headerY = useTransform(enterP, [0, 1], [18, 0]);
+
+  const syncViewport = useCallback(() => {
+    const w = typeof window !== "undefined" ? window.innerWidth : 390;
+    isPhoneRef.current = w <= 640;
+  }, []);
+
+  useEffect(() => {
+    syncViewport();
+    window.addEventListener("resize", syncViewport, { passive: true });
+    return () => window.removeEventListener("resize", syncViewport);
+  }, [syncViewport]);
+
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    const nextIdx = Math.min(works.length - 1, Math.max(0, Math.round(p * (works.length - 1))));
+    if (nextIdx !== prevIdxRef.current) {
+      prevIdxRef.current = nextIdx;
+      setActiveIdx(nextIdx);
+    }
+  });
+
+  const handleSelectCard = useMemo(
+    () => (idx) => {
+      const el = ref.current;
+      if (!el || typeof window === "undefined") return;
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      const maxScroll = Math.max(1, el.offsetHeight - window.innerHeight);
+      const targetY = top + (idx / Math.max(1, works.length - 1)) * maxScroll;
+      if (lenis) {
+        lenis.scrollTo(targetY, { force: true, immediate: Boolean(reduced) });
+      } else {
+        window.scrollTo({ top: targetY, behavior: reduced ? "auto" : "smooth" });
+      }
+    },
+    [lenis, reduced],
+  );
+
+  return (
+    <section ref={ref} id="work" className={styles.scrollSection}>
+      <div className={styles.stickyContainer}>
+
+        {/* Ambient emerald depth glow */}
+        <div className={styles.mobileAura} aria-hidden="true" />
+
+        {/* Parallax botanical forest layer (extra width avoids edge seam) */}
+        <motion.div
+          className={styles.forestBg}
+          style={reduced ? { position: "absolute" } : { position: "absolute", x: bgX }}
+          aria-hidden="true"
+        >
+          <Image
+            src="/forest-3.webp"
+            alt=""
+            aria-hidden="true"
+            fill
+            sizes="125vw"
+            style={{ objectFit: "cover", objectPosition: "left top" }}
+            loading="lazy"
+          />
+        </motion.div>
+
+        {/* Parallax DEPLOY stencil */}
+        <motion.div
+          className={styles.introStencil}
+          aria-hidden="true"
+          style={reduced ? undefined : { x: stencilX, y: "-50%" }}
+        >
+          DEPLOY
+        </motion.div>
+
+        {/* Top header with vertical entrance lift */}
+        <motion.div
+          className={styles.ambientLabel}
+          style={reduced ? undefined : { y: headerY }}
+        >
+          <span className="section-label" style={{ marginBottom: 8 }}>Live Deployments · 2020—Present</span>
+          <div className={styles.introTitle}>The <em>Stack.</em></div>
+          <p className={styles.introHint}>Scroll vertically · Axis glides →</p>
+        </motion.div>
+
+        {/* 3D Perspective Axis-Change Stage */}
+        <div className={styles.mobileStage}>
+          <motion.div
+            className={styles.track}
+            style={reduced ? undefined : { x: trackX, y: trackEnterY }}
+          >
+            {works.map((w, idx) => (
+              <MobileProjectCard
+                key={w.id}
+                work={w}
+                index={idx}
+                total={works.length}
+                scrollYProgress={scrollYProgress}
+                isFocused={idx === activeIdx}
+                reduced={Boolean(reduced)}
+              />
+            ))}
+          </motion.div>
+        </div>
+
+        {/* High-speed architectural horizon calibration tick ruler */}
+        <div className={styles.mobileRulerWrap} aria-hidden="true">
+          <motion.div
+            className={styles.mobileRulerTrack}
+            style={reduced ? undefined : { x: rulerX }}
+          />
+        </div>
+
+        {/* Interactive segmented 01..06 scrubber rail */}
+        <MobileProgressRail
+          scrollYProgress={scrollYProgress}
+          activeIdx={activeIdx}
+          total={works.length}
+          onSelectCard={handleSelectCard}
+          reduced={Boolean(reduced)}
+        />
+
+      </div>
+    </section>
+  );
+}
+
+export default function Works() {
+  const reduced = useReducedMotion();
+  const [isDesktop, setIsDesktop] = useState(true);
+
+  useEffect(() => {
+    const check = () => setIsDesktop(window.innerWidth > 900);
+    check();
+    window.addEventListener("resize", check, { passive: true });
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  return isDesktop ? (
+    <DesktopWorks reduced={Boolean(reduced)} />
+  ) : (
+    <MobileWorks reduced={Boolean(reduced)} />
   );
 }
