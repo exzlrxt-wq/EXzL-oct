@@ -6,12 +6,12 @@ import SmartVideo from "./SmartVideo";
 import styles from "./Works.module.css";
 
 const works = [
-  { num:"01", title:"Command Centre",    year:"2024", cat:"SaaS · Dashboard",  video:"/videos/video1.mp4", tag:"SaaS", pos:{ left:"110vw", top:"30vh", width:"36vw"  }, dir: 1  },
-  { num:"02", title:"Interface Systems", year:"2024", cat:"UI · Components",   video:"/videos/video2.mp4", tag:"UI",   pos:{ left:"152vw", top:"8vh",  width:"23vw"  }, dir:-1  },
-  { num:"03", title:"Orbit Platform",    year:"2024", cat:"SaaS · Product",    video:"/videos/video3.mp4", tag:"SaaS", pos:{ left:"186vw", top:"46vh", width:"32vw"  }, dir: 1  },
-  { num:"04", title:"Pocket UI",         year:"2023", cat:"Mobile · App",      video:"/videos/video4.mp4", tag:"UI",   pos:{ left:"222vw", top:"10vh", width:"20vw"  }, dir:-1  },
-  { num:"05", title:"Kala Tutorium",     year:"2023", cat:"EdTech · Platform", video:"/videos/video6.mp4", tag:"EdTech", pos:{ left:"250vw", top:"44vh", width:"33vw"  }, dir: 1  },
-  { num:"06", title:"Atlas App",         year:"2022", cat:"SaaS · Web App",    video:"/videos/video7.mp4", tag:"SaaS", pos:{ left:"282vw", top:"12vh", width:"27vw"  }, dir:-1  },
+  { id:"01", video:"/videos/video1.mp4", pos:{ left:"110vw", top:"30vh", width:"36vw"  }, dir: 1  },
+  { id:"02", video:"/videos/video2.mp4", pos:{ left:"152vw", top:"8vh",  width:"23vw"  }, dir:-1  },
+  { id:"03", video:"/videos/video3.mp4", pos:{ left:"186vw", top:"46vh", width:"32vw"  }, dir: 1  },
+  { id:"04", video:"/videos/video4.mp4", pos:{ left:"222vw", top:"10vh", width:"20vw"  }, dir:-1  },
+  { id:"05", video:"/videos/video6.mp4", pos:{ left:"250vw", top:"44vh", width:"33vw"  }, dir: 1  },
+  { id:"06", video:"/videos/video7.mp4", pos:{ left:"282vw", top:"12vh", width:"27vw"  }, dir:-1  },
 ];
 
 /* Per-card parallax drift — enters from diagonal, floats while visible */
@@ -38,14 +38,6 @@ function ProjectCard({ work, index, scrollYProgress, videoActive, reduced }) {
     >
       <div className={styles.vidWrap}>
         <SmartVideo src={work.video} className={styles.vid} active={videoActive} />
-      </div>
-      <div className={styles.floatLabel}>
-        <div className={styles.labelTop}>
-          <span className={styles.lNum}>{work.num}</span>
-          <span className={styles.lTag}>{work.tag}</span>
-        </div>
-        <h3 className={styles.lTitle}>{work.title}</h3>
-        <p className={styles.lMeta}>{work.cat} · {work.year}</p>
       </div>
     </motion.div>
   );
@@ -176,7 +168,7 @@ export default function Works() {
         <motion.div className={styles.track} style={{ x: staticMobile ? 0 : x }}>
           {works.map((w, idx) => (
             <ProjectCard
-              key={w.num}
+              key={w.id}
               work={w}
               index={idx}
               scrollYProgress={scrollYProgress}
