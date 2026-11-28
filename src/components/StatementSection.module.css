@@ -3,34 +3,35 @@
 .section {
   height: 260vh;
   position: relative;
+  z-index: 1;
   padding: 0 !important;
   margin: 0 !important;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
-/* Sticky wrapper */
+/* Sticky wrapper — allow bottom ambient layers to flow across into ProcessTimeline */
 .stickyWrap {
   position: sticky;
   top: 0;
   height: 100vh;
   width: 100%;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
-/* Sticky viewport */
+/* Sticky viewport — top softened by ::before; bottom stays open for continuous gear/leaf bleed */
 .sticky {
   height: 100vh;
   background-color: var(--bg);
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   isolation: isolate;
   position: relative;
-  
-  /* Smooth top edge transition from Works, keeping bottom solid for bookmatching */
-  mask-image: linear-gradient(to bottom, transparent 0%, black 180px, black 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 180px, black 100%);
 }
 
 /* Top edge fade — softens scroll-in from Works */
@@ -116,24 +117,25 @@
 }
 
 
-/* ── Ambient signal mark ── */
+/* ── Ambient signal mark (bottom-right rotating wheel, flows into ProcessTimeline with progressive bottom fade) ── */
 .mark {
   position: absolute;
-  width: clamp(380px, 52vw, 750px);
+  width: clamp(340px, 48vw, 700px);
   height: auto;
-  top: 50%;
+  top: 52%;
   left: 50%;
-  transform: translate(-50%, -50%);
   pointer-events: none;
   z-index: 0;
   will-change: opacity, transform;
   mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 48%, transparent 96%);
+  mask-image: linear-gradient(to bottom, black 0%, black 48%, transparent 96%);
 }
 
-/* ── Monstera — bottom-left ── */
+/* ── Monstera — bottom-left (flows slightly into ProcessTimeline with progressive bottom fade) ── */
 .monstera {
   position: absolute;
-  bottom: -8%;
+  bottom: -22%;
   left: -6%;
   width: clamp(280px, 38vw, 580px);
   height: auto;
@@ -144,6 +146,8 @@
   will-change: transform;
   transform-origin: bottom left;
   filter: blur(0.5px);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 42%, transparent 96%);
+  mask-image: linear-gradient(to bottom, black 0%, black 42%, transparent 96%);
 }
 
 /* ── Fern — top-right ── */
@@ -379,7 +383,8 @@
   .stickyWrap {
     position: relative !important;
     height: auto !important;
-    overflow: hidden;  /* clip any stray motion transforms */
+    overflow-x: clip;
+    overflow-y: visible;
   }
   .sticky {
     height: auto !important;
@@ -387,7 +392,13 @@
     padding: 64px 18px;
     mask-image: none !important;
     -webkit-mask-image: none !important;
-    overflow: hidden;  /* belt + suspenders: clip signal/noNoise x-overflow */
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+  .mark {
+    top: 48%;
+    left: 44%;
+    width: clamp(240px, 64vw, 340px);
   }
   .sticky::before { display: none; }
   .signal, .noNoise {
@@ -421,6 +432,12 @@
   .slatContainer { display: none; }
   .slatTeaser { display: none; }
   .teaserTitle { display: none; }
-  .monstera { display: none; }
+  .monstera {
+    display: block;
+    width: clamp(190px, 50vw, 250px);
+    bottom: -24%;
+    left: -10%;
+    opacity: 0.08;
+  }
   .fern { display: none; }
 }

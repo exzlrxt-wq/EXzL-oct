@@ -1,9 +1,11 @@
 .section {
-  background: var(--bg);
+  background: transparent;
   padding: 140px 8vw;
   margin-top: -4px;              /* overlap Statement by 4px — kills the dark seam line */
   position: relative;
-  overflow: hidden;
+  z-index: 2;
+  overflow-x: clip;
+  overflow-y: visible;
   content-visibility: auto;     /* browser skips paint/layout while off-screen — free perf win */
   contain-intrinsic-size: auto none auto 760px;
 }
@@ -154,17 +156,15 @@
   .section { padding: 72px 18px; }
   .header { margin-bottom: 48px; }
   .stencil { display: none; }
-  .forestTopMask { display: none; }
+  .forestTopMask { height: clamp(200px, 36vh, 320px); opacity: 0.12; }
   .stepLabel { font-size: clamp(24px, 7vw, 36px); }
   .title { font-size: clamp(36px, 9vw, 60px); }
 }
 
 /* Disable slide-in entrance animation on mobile — it pushes content off-screen right */
 @media (max-width: 900px) {
-  /* The motion.div with entranceX is targeted via inline style — reset it in JS.
-     As a CSS safety net, constrain the section so overflowed content is hidden
-     and the layout always starts from x=0 */
   .section {
-    overflow: hidden;
+    overflow-x: clip;
+    overflow-y: visible;
   }
 }

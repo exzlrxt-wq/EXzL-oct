@@ -116,10 +116,10 @@ export default function StatementSection() {
   const statY  = useTransform(scrollYProgress, [0.34, 0.46], [22, 0]);
 
   // ── Botanical parallax ──
-  const monParY  = useTransform(scrollYProgress, [0, 1], [60, -80]);
+  const monParY  = useTransform(scrollYProgress, [0, 1], [20, -40]);
   const fernParY = useTransform(scrollYProgress, [0, 1], [-40, 100]);
-  const markR    = useTransform(scrollYProgress, [0, 1], [0, 30]);
-  const markOp   = useTransform(scrollYProgress, [0.10, 0.24], [0, 0.042]);
+  const markR    = useTransform(scrollYProgress, [0, 1], [0, 45]);
+  const markOp   = useTransform(scrollYProgress, [0.10, 0.24], [0, 0.055]);
 
   // ── Content lift + light suspension handoff to next section ──
   const rawContentY = useTransform(scrollYProgress, [0.72, 1.0], [0, -120]);
@@ -134,14 +134,16 @@ export default function StatementSection() {
       <div className={styles.stickyWrap}>
         <div className={styles.sticky}>
 
-          {/* ── Ambient signal mark ── */}
-          <motion.div className={styles.mark} style={reduced ? {} : { opacity: markOp, rotate: markR }} aria-hidden="true">
-            <Image src="/signal_mark_nobg.webp" alt="" width={1024} height={1024} sizes="52vw" style={{ width: "100%", height: "auto", display: "block" }} loading="lazy" />
-          </motion.div>
+          {/* ── Ambient signal mark (stationary bottom-fade mask around rotating wheel) ── */}
+          <div className={styles.mark} aria-hidden="true">
+            <motion.div style={reduced ? {} : { opacity: isMobile ? 0.065 : markOp, rotate: markR }}>
+              <Image src="/signal_mark_nobg.webp" alt="" width={1024} height={1024} sizes="(max-width: 600px) 65vw, 52vw" style={{ width: "100%", height: "auto", display: "block" }} loading="lazy" />
+            </motion.div>
+          </div>
 
-          {/* ── Monstera: bottom-left ── */}
-          <motion.div className={styles.monstera} style={reduced ? {} : { y: monParY }} aria-hidden="true">
-            <Image src="/monstera_nobg.webp" alt="" width={1024} height={819} sizes="38vw" style={{ width: "100%", height: "auto", display: "block" }} loading="lazy" />
+          {/* ── Monstera: bottom-left (extends over next section with progressive fade) ── */}
+          <motion.div className={styles.monstera} style={reduced || isMobile ? { y: 0 } : { y: monParY }} aria-hidden="true">
+            <Image src="/monstera_nobg.webp" alt="" width={1024} height={819} sizes="(max-width: 600px) 52vw, 38vw" style={{ width: "100%", height: "auto", display: "block" }} loading="lazy" />
           </motion.div>
 
           {/* ── Fern: top-right ── */}
@@ -214,7 +216,7 @@ export default function StatementSection() {
           {/* Book-match PNG — inside sticky, spring-faded opacity so it never pops */}
           <motion.div
             className={styles.forestBottom}
-            style={reduced ? {} : { opacity: forestBottomOp, position: "absolute" }}
+            style={reduced || isMobile ? { opacity: 0.14, position: "absolute" } : { opacity: forestBottomOp, position: "absolute" }}
           >
             <Image
               src="/forest-top.webp"
