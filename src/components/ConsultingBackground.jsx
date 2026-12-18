@@ -3,9 +3,9 @@
 import styles from "./Consulting.module.css";
 
 const experiences = [
-  { role: "AI Systems Architect / Founder", company: "EXZLR", date: "2023 — Present", desc: "Building the world's first autonomous multi-agent business OS." },
-  { role: "Product & Systems Lead", company: "Stealth Agency", date: "2021 — 2023", desc: "Designed workflow automations and infrastructure for scaling B2B agencies." },
-  { role: "Operations Automation Consultant", company: "Freelance", date: "2020 — Present", desc: "Delivered custom automation pipelines for 15+ international clients." },
+  { role: "Founder", company: "EXZLR · Vadodara, India", date: "Present", desc: "Setting up digital reflections and modular automation systems on each client's own server." },
+  { role: "Weekly Synopsis — Elixir", company: "Open-Book Run Cost", date: "Every Sunday", desc: "Audits real activity, approval patterns, and AI token spend so nothing is hidden." },
+  { role: "Client-Owned Delivery", company: "One Server Per Client", date: "2–3 Weeks", desc: "Three meetings — kickoff, midway, delivery — after a written agreement and 50% advance." },
 ];
 
 export default function ConsultingBackground() {
@@ -28,17 +28,17 @@ export default function ConsultingBackground() {
           </div>
 
           <div style={{ padding: "32px", border: "1px solid var(--border)", borderRadius: "4px", background: "var(--surface)" }}>
-            <h3 className={styles.expRole} style={{ marginBottom: "16px", color: "var(--accent)" }}>Music & Sound Engineering</h3>
+            <h3 className={styles.expRole} style={{ marginBottom: "16px", color: "var(--accent)" }}>What You Own</h3>
             <div className={styles.buildList} style={{ marginTop: 0, marginBottom: "24px" }}>
-              <span className={styles.buildTag}>Performed at SecSat Fest, Pondicherry (The Hindu)</span>
-              <span className={styles.buildTag}>Judge at Mood Indigo IIT Bombay & NIT Trichy</span>
-              <span className={styles.buildTag}>100+ live shows across India</span>
-              <span className={styles.buildTag}>250k+ views on label releases</span>
+              <span className={styles.buildTag}>Your own server &amp; domain</span>
+              <span className={styles.buildTag}>Your own API &amp; tool accounts</span>
+              <span className={styles.buildTag}>Weekly Sunday Elixir synopsis</span>
+              <span className={styles.buildTag}>Yes / No approval before anything runs</span>
             </div>
             <div className={styles.buildList} style={{ marginTop: 0 }}>
-              <a href="#" className={styles.buildTag} style={{ color: "var(--text)", textDecoration: "none" }}>Spotify ↗</a>
-              <a href="#" className={styles.buildTag} style={{ color: "var(--text)", textDecoration: "none" }}>SoundCloud ↗</a>
-              <a href="#" className={styles.buildTag} style={{ color: "var(--text)", textDecoration: "none" }}>YouTube ↗</a>
+              <a href="/services" className={styles.buildTag} style={{ color: "var(--text)", textDecoration: "none" }}>Services &rarr;</a>
+              <a href="/#contact" className={styles.buildTag} style={{ color: "var(--text)", textDecoration: "none" }}>Free audit &rarr;</a>
+              <a href="mailto:admin@exzlr.com" className={styles.buildTag} style={{ color: "var(--text)", textDecoration: "none" }}>admin@exzlr.com &nearr;</a>
             </div>
           </div>
         </div>

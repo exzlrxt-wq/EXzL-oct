@@ -145,7 +145,7 @@ export default function Loader() {
 
       const draw = () => {
         if (!particlesInit.current) return;
-        ctx.fillStyle = "#0b0a09";
+        ctx.fillStyle = "#030405";
         ctx.fillRect(0, 0, W, H);
 
         const cx = W / 2;
@@ -233,14 +233,14 @@ export default function Loader() {
     <div style={{ position: "fixed", inset: 0, zIndex: 99990, pointerEvents: phase === 2 ? "none" : "auto" }}>
       {/* Phase -2: Opaque blocker for SSR to prevent glimpse */}
       {phase === -2 && (
-        <div style={{ position: "absolute", inset: 0, background: "#0b0a09", zIndex: 10 }} />
+        <div style={{ position: "absolute", inset: 0, background: "#030405", zIndex: 10 }} />
       )}
 
       {/* Phase 0, 1 & 2: Canvas overlay */}
       {(phase === 0 || phase === 1 || phase === 2) && (
         <div style={{
           position: "absolute", inset: 0,
-          background: "#0b0a09",
+          background: "#030405",
           clipPath: phase === 2 ? `inset(${scanLine} 0 0 0)` : "inset(0 0 0 0)",
           transition: "none",
           zIndex: 1,

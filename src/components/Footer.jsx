@@ -1,6 +1,7 @@
 "use client";
 
 import styles from "./Footer.module.css";
+import { SITE } from "@/content/site";
 
 export default function Footer() {
   return (
@@ -9,32 +10,27 @@ export default function Footer() {
         <div>
           <div className={styles.logo}>EX<b>Z</b>LR</div>
           <p className={styles.tag}>
-            EXZLR is the technology and AI brand of Kaltech Wayducation Pvt. Ltd., focused on building software, automation platforms, and digital solutions for modern businesses.
+            {SITE.name} — A digital reflection of your business, on your own server.
           </p>
-          <span className={styles.av}>admin@exzlr.com</span>
+          <span className={styles.av}>{SITE.email}</span>
         </div>
         <div className={styles.col}>
-          <h4>Pages</h4>
-          <a href="/#work">Work</a>
-          <a href="/brochure">Brochure</a>
-          <a href="/#contact">Contact</a>
+          <h4>Product</h4>
+          <a href="/#radar">Radar</a>
+          <a href="/#layers">Architecture</a>
+          <a href="/#workspace3">Engines</a>
+          <a href="/#process">Process</a>
           <a href="/#contact">Book a Call</a>
         </div>
         <div className={styles.col}>
-          <h4>Services</h4>
-          <a href="/services">Overview</a>
-          <a href="/services#automation">Automation</a>
-          <a href="/services#web-apps">Web Apps</a>
-        </div>
-        <div className={styles.col}>
           <h4>Follow</h4>
-          <a href="https://instagram.com/exzlr.corp" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href={SITE.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
         </div>
       </div>
       <div className={styles.bot}>
-        <span className={styles.copy}>© {new Date().getFullYear()} EXZLR. A brand of KALTECH WAYDUCATION Pvt. Ltd. All rights reserved.</span>
+        <span className={styles.copy}>{`© ${new Date().getFullYear()} ${SITE.copyright}. All rights reserved.`}</span>
         <div className={styles.soc}>
-          <a href="https://instagram.com/exzlr.corp" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
             {/* Inline SVG — avoids CSP img-src block on external CDN */}
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style={{ color: "rgba(232,227,216,0.6)", display: "block" }}>
               <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>

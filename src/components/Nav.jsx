@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useLenis } from "./LenisContext";
+import { SITE } from "@/content/site";
 import styles from "./Nav.module.css";
 
 const DASHBOARD_URL = "/coming-soon";
@@ -29,10 +30,10 @@ function ScrambleNum({ num, active }) {
 }
 
 const menuItems = [
-  { label: "Work",       href: "#work",    num: "01" },
-  { label: "Brochure",   href: "/brochure",num: "02" },
-  { label: "Contact",    href: "#contact", num: "03" },
-  { label: "About",      href: "#about",   num: "04" },
+  { label: "Radar",        href: "#radar",   num: "01" },
+  { label: "Architecture", href: "#layers",  num: "02" },
+  { label: "Process",      href: "#process", num: "03" },
+  { label: "Contact",      href: "#contact", num: "04" },
 ];
 
 function IstClock({ className }) {
@@ -157,10 +158,10 @@ export default function Nav() {
             <a href="#contact" onClick={(e) => handleNav(e, "#contact")} className={styles.fmEmail}>Contact Us</a>
             <a href="#contact" onClick={(e) => handleNav(e, "#contact")} className={styles.fmEmail}>Book a Call</a>
           </div>
-          <a href="mailto:admin@exzlr.com" className={styles.fmEmail}>admin@exzlr.com</a>
-          <div className={styles.fmStatus}>Global</div>
+          <a href={`mailto:${SITE.email}`} className={styles.fmEmail}>{SITE.email}</a>
+          <div className={styles.fmStatus}>{SITE.city}</div>
           <div className={styles.fmSocials}>
-            <a href="https://instagram.com/exzlr.corp" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
+            <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
             <a href="https://x.com"         target="_blank" rel="noopener noreferrer" aria-label="X">X</a>
           </div>
         </div>

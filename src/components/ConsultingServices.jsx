@@ -4,46 +4,46 @@ import Image from "next/image";
 import styles from "./Consulting.module.css";
 
 const services = [
-  { name: "Single Workflow Fix", time: "1–2 weeks", desc: "One painful problem, automated permanently. Follow-ups, booking reminders, payment nudges, invoice alerts, lead capture — whatever's costing you the most time right now." },
-  { name: "Multi-Workflow System", time: "3–5 weeks", desc: "3–4 workflows connected together. Lead comes in, gets followed up, books, gets onboarded, gets invoiced — all automatic. You focus on delivery, not admin." },
-  { name: "Custom Software Build", time: "4–8 weeks", desc: "A real internal tool or client-facing product — dashboard, CRM, portal, staff app. All automations built-in. Connected to your VPS, your domain, your data. You own it." },
-  { name: "Monthly Retainer", time: "Ongoing", desc: "Ongoing monitoring, fixes, and expansion. I stay accountable to your systems running — not just building them and leaving." },
+  { name: "Free Business Audit", time: "Before you commit", desc: "We talk through your daily work, pinpoint the routine bottleneck costing you time, and show you the Radar demo with open pricing before anything is agreed." },
+  { name: "Core Reflection & Server Setup", time: "2–3 weeks · 3 meetings", desc: "One server per client, bought in your name. Delivered across kickoff, midway, and delivery meetings after a written agreement and 50% advance." },
+  { name: "Engine Modules", time: "Added one at a time", desc: "Social Media, Lead & Client Relations, Sales & CRM, Support Desk, Finance & Ops, and HR & Admin. Unbuilt modules stay clearly labelled planned on your Radar." },
+  { name: "Monthly Automation & Changes", time: "Monthly cadence", desc: "Every month the system suggests one new automation. Say yes, and we quote, build, and plug it in. Small changes are handled openly on an hourly basis." },
 ];
 
 const automations = [
   {
-    tier: "Entry",
+    tier: "Reflection & Daily Flow",
     items: [
-      "Lead capture → CRM auto-organize",
-      "WhatsApp order/booking instant auto-confirmation",
-      "Payment follow-up reminders",
-      "Appointment reminders 24hr + 1hr before",
-      "Post-service review collection",
-      "Birthday / anniversary personalized client outreach"
+      "Daily 3–4 question check-in (planned)",
+      "Three yes/no draft options per task",
+      "Business rules & decision memory",
+      "Enquiry capture & intake logging",
+      "Payment reminder drafts for approval",
+      "Weekly Sunday Elixir synopsis"
     ]
   },
   {
-    tier: "System",
+    tier: "Core Engines",
     items: [
-      "Lead scoring and intelligent routing to team",
-      "Multi-touch cold/warm follow-up sequences",
-      "Real-time inventory stockout alerts",
-      "Multi-channel support routing",
-      "Social media auto-posting",
-      "GST / invoice compliance deadline automation",
-      "HR leave and attendance automation",
-      "CRM sync across tools in real time"
+      "Social Media · brand-voice post drafts",
+      "Lead & Client Relations · follow-up queues",
+      "Sales & CRM · quote to invoice tracking",
+      "Support Desk · first-reply drafts",
+      "Finance & Ops · overdue payment alerts",
+      "HR & Admin · onboarding checklists",
+      "Radar state view (idle, running, approval)",
+      "Unbuilt modules marked planned"
     ]
   },
   {
-    tier: "Advanced AI",
+    tier: "Modular Skills (Planned)",
     items: [
-      "AI support ticket triage",
-      "UPI / payment auto-reconciliation against invoices",
-      "Tally accounting integration",
-      "Multi-language customer response",
-      "AI content repurposing — 1 video in → 15 clips out",
-      "Self-healing workflow monitoring"
+      "News & trade digest summaries",
+      "Photo & file intake to draft options",
+      "Multi-language draft preparation",
+      "Weekly activity & approval breakdown",
+      "Error alerts & pause switch on Radar",
+      "One new monthly automation slot"
     ]
   }
 ];
@@ -60,39 +60,39 @@ export default function ConsultingServices() {
           <div className={styles.auditHook}>
             <div className={styles.auditText}>
               <strong>How every engagement works.</strong><br/>
-              Every project starts with a diagnostic — we map what's broken and what fixing it takes. Then we build.
+              We start with a free business audit and a Radar demo. You see open pricing before you commit.
             </div>
           </div>
 
           <div className={styles.tierStack} style={{ marginTop: "40px" }}>
             <div className={styles.tier}>
               <div>
-                <h3 className={styles.tierName}>Consultancy</h3>
-                <p className={styles.tierDesc}>We audit your operations, map every bottleneck, and hand you a written diagnostic — what's broken, what it's costing you, and what fixing it would take. Standalone value. You can walk away with just this.</p>
+                <h3 className={styles.tierName}>Free Business Audit</h3>
+                <p className={styles.tierDesc}>We talk through your daily work, identify the routine bottleneck to tackle first, and walk you through the Radar with sample data. Free, with zero obligation.</p>
               </div>
               <div>
-                <div className={styles.tierTime}>1–3 days</div>
-              </div>
-            </div>
-            <div className={styles.tier}>
-              <div>
-                <h3 className={styles.tierName}>Materials</h3>
-                <p className={styles.tierDesc}>VPS, APIs, licenses, and integrations required to run your solution. Billed transparently at cost plus setup. No hidden markup buried in a package price.</p>
-              </div>
-              <div>
-                <div className={styles.tierTime}>Quoted per build</div>
+                <div className={styles.tierTime}>Free</div>
               </div>
             </div>
             <div className={styles.tier}>
               <div>
-                <h3 className={styles.tierName}>Implementation</h3>
-                <p className={styles.tierDesc}>The actual build — automations, software, or systems — deployed to production. Scoped from the diagnostic. See packages below.</p>
+                <h3 className={styles.tierName}>Your Server &amp; APIs</h3>
+                <p className={styles.tierDesc}>You buy the server, APIs, and tools directly in your own name — one server per client. Zero markup, no lock-in, and open-book run costs tracked weekly in Elixir.</p>
+              </div>
+              <div>
+                <div className={styles.tierTime}>In your name</div>
+              </div>
+            </div>
+            <div className={styles.tier}>
+              <div>
+                <h3 className={styles.tierName}>Build &amp; Delivery</h3>
+                <p className={styles.tierDesc}>Written agreement, then a 50% advance on the build fee. Delivered over three meetings (kickoff, midway with balance payment, delivery) in 2–3 weeks.</p>
               </div>
             </div>
           </div>
 
           <hr className={styles.divider} style={{ marginTop: "48px", marginBottom: "32px" }} />
-          <div className={styles.rowLabel} style={{ marginBottom: "24px", fontSize: "11px" }}>Implementation Packages</div>
+          <div className={styles.rowLabel} style={{ marginBottom: "24px", fontSize: "11px" }}>How It Fits Together</div>
           <div className={styles.tierStack}>
             {services.map((s, i) => (
               <div key={i} className={styles.tier}>
@@ -115,7 +115,7 @@ export default function ConsultingServices() {
         <div className={styles.rowLabel}>Automation Menu</div>
         <div>
           <p style={{ color: "var(--text-2)", marginBottom: "40px", fontSize: "15px" }}>
-            Every item below is a live, deployable workflow — not a concept. Pick what you need.
+            Modular skills inside your Engines, added one at a time. Any module not yet built for your server is labelled planned on your Radar.
           </p>
           <div className={styles.autoMenu} style={{ marginTop: 0 }}>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "40px" }}>

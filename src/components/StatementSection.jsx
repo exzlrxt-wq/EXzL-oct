@@ -11,6 +11,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import styles from "./StatementSection.module.css";
+import { STATEMENT } from "@/content/site";
 
 const SLAT_COUNT = 10;
 
@@ -185,25 +186,27 @@ export default function StatementSection() {
 
             <motion.p className={styles.tagline}
               style={reduced || isMobile ? { opacity: 1, y: 0 } : { opacity: tagOp, y: tagY }}>
-              Infrastructure built to scale without limits.
+              {STATEMENT.tagline}
+              <br />
+              {STATEMENT.sub}
             </motion.p>
 
             <motion.div className={styles.statsRow}
               style={reduced || isMobile ? { opacity: 1, y: 0 } : { opacity: statOp, y: statY }}>
               <div className={styles.stats}>
                 <div className={styles.stat}>
-                  <span className={styles.statN}>10</span>
-                  <span className={styles.statL}>Modules</span>
+                  <span className={styles.statN}>{STATEMENT.stats[0].value}</span>
+                  <span className={styles.statL}>{STATEMENT.stats[0].label}</span>
                 </div>
                 <div className={styles.statDiv} />
                 <div className={styles.stat}>
-                  <span className={styles.statN}>3</span>
-                  <span className={styles.statL}>Workspaces</span>
+                  <span className={styles.statN}>{STATEMENT.stats[1].value}</span>
+                  <span className={styles.statL}>{STATEMENT.stats[1].label}</span>
                 </div>
                 <div className={styles.statDiv} />
                 <div className={styles.stat}>
-                  <span className={styles.statN}>0.01%</span>
-                  <span className={styles.statL}>Error Rate</span>
+                  <span className={styles.statN}>{STATEMENT.stats[2].value}</span>
+                  <span className={styles.statL}>{STATEMENT.stats[2].label}</span>
                 </div>
               </div>
               <a href={"#contact"} className={`${styles.cta} sp-cta`}>

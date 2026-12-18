@@ -4,9 +4,7 @@ import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import styles from "./About.module.css";
-
-/** @type {string[]} */
-const skills = ["Workflow Automation", "CRM Systems", "Billing & Revenue", "Web Applications", "Sales Automation", "System Integration", "Content Pipelines", "Reporting & Analytics", "Internal Tooling"];
+import { ABOUT } from "@/content/site";
 
 export default function About() {
   const containerRef = useRef(null);
@@ -51,7 +49,7 @@ export default function About() {
               fill
               sizes="(max-width: 600px) 100vw, (max-width: 1000px) 400px, 440px"
               loading="lazy"
-              style={{ objectFit: 'contain', padding: '2rem', backgroundColor: '#0e0d0b' }}
+              style={{ objectFit: 'contain', padding: '2rem', backgroundColor: '#030405' }}
             />
             <div className={styles.deco} />
           </motion.div>
@@ -66,7 +64,7 @@ export default function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            Platform
+            {ABOUT.label}
           </motion.div>
 
           <motion.p
@@ -76,7 +74,7 @@ export default function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.1 }}
           >
-            A business operating system built around the gap between what companies plan and what actually runs. Every workflow load-bearing. Every result traceable.
+            {ABOUT.paragraphs[0]}
           </motion.p>
 
           <motion.p
@@ -86,7 +84,7 @@ export default function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            EXZLR is the technology and AI brand of Kaltech Wayducation Pvt. Ltd., focused on building software, automation platforms, and digital solutions for modern businesses. Working with founders and teams globally.
+            {ABOUT.paragraphs[1]}
           </motion.p>
 
           <motion.div
@@ -96,7 +94,7 @@ export default function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.3 }}
           >
-            {skills.map((sk) => (
+            {ABOUT.chips.map((sk) => (
               <span key={sk} className={`${styles.sk} sk`}>{sk}</span>
             ))}
           </motion.div>

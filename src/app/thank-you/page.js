@@ -8,7 +8,7 @@ import thankStyles from "./thank-you.module.css";
 
 export const metadata = {
   title: "EXZLR — Message Received",
-  description: "Your message has been received. An EXZLR systems architect will be in touch within one business day.",
+  description: "Your message has been received. Ojas will review your note and get back to you shortly.",
   robots: { index: false, follow: false },
 };
 
@@ -22,14 +22,14 @@ export default function ThankYou() {
         <div className={thankStyles.container}>
           <div className={thankStyles.badge}>Message received ✦</div>
           <h1 className={thankStyles.heading}>
-            You&apos;re in the <em>queue.</em>
+            We&apos;ve got your <em>note.</em>
           </h1>
           <p className={thankStyles.sub}>
-            An EXZLR architect will review your submission and be in touch within one business day. In the meantime — take a look at what I&apos;ve shipped.
+            Ojas will review your submission and reply shortly. In the meantime, see how the Reflection, Engines, and Automations work.
           </p>
           <div className={thankStyles.actions}>
-            <a href="/brochure" className={thankStyles.primary}>Read the brochure →</a>
-            <a href="/services" className={thankStyles.ghost}>See services</a>
+            <a href="/#radar" className={thankStyles.primary}>Explore the Radar →</a>
+            <a href="/#contact" className={thankStyles.ghost}>Book a Call</a>
           </div>
           <div className={thankStyles.direct}>
             Or reach out directly: <a href="mailto:admin@exzlr.com">admin@exzlr.com</a>

@@ -5,11 +5,11 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import styles from "./ProcessTimeline.module.css";
 
 const STEPS = [
-  { num: "01", label: "Diagnostic",         desc: "Paid audit of your current operations. We map the gaps, quantify the cost of each one, and deliver a written report. This is Charge 1 — it has standalone value." },
-  { num: "02", label: "Proposal",           desc: "Based on the diagnostic, we scope exactly what needs building. Materials and Implementation costs are quoted separately and clearly — no bundles, no surprises." },
-  { num: "03", label: "Materials",          desc: "Infrastructure and tooling procured and configured — VPS, APIs, integrations. Billed at cost plus setup. This is Charge 2." },
-  { num: "04", label: "Implementation",     desc: "The actual build — automation, software, or system — deployed to production. Scoped to one of our package tiers. This is Charge 3." },
-  { num: "05", label: "Handoff / Retainer", desc: "You own everything we build. Stay on a monthly retainer for ongoing monitoring and expansion, or take it fully in-house — your call." },
+  { num: "01", label: "Free Audit",          desc: "We talk through your daily work, find the bottlenecks eating your time, and walk you through a Radar demo — completely free." },
+  { num: "02", label: "Open Quote",          desc: "Open pricing, shown before you commit. Written service agreement first, followed by a 50% advance on the build fee." },
+  { num: "03", label: "Your Own Server",     desc: "You buy the server, APIs, and tools directly in your own name — one server per client, with zero markup from us." },
+  { num: "04", label: "2–3 Week Build",      desc: "Delivered across three meetings: kickoff, midway check-in with balance payment, and final delivery on your own server." },
+  { num: "05", label: "Run & Monthly Skill", desc: "Nothing goes live without your yes or no. Every Sunday Elixir reports run cost, and every month we suggest one new automation." },
 ];
 
 function Step({ step, index, total, scrollYProgress }) {

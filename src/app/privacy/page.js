@@ -30,7 +30,7 @@ export default function Privacy() {
           <section className={privStyles.section}>
             <h2>1. Who we are</h2>
             <p>
-              EXZLR is the technology and AI brand of Kaltech Wayducation Pvt. Ltd., focused on building software, automation platforms, and digital solutions for modern businesses. Our website is <strong>exzlr.com</strong>. For privacy-related queries, contact: <a href="mailto:admin@exzlr.com">admin@exzlr.com</a>
+              EXZLR is based in Vadodara, India, setting up digital reflections and modular automation systems on each client&apos;s own server. Our website is <strong>exzlr.com</strong>. For privacy-related queries, contact: <a href="mailto:admin@exzlr.com">admin@exzlr.com</a>
             </p>
           </section>
 
@@ -38,7 +38,7 @@ export default function Privacy() {
             <h2>2. What information we collect</h2>
             <p>We only collect information you voluntarily provide:</p>
             <ul>
-              <li><strong>Contact form submissions</strong> — your name, email address, project description, and budget range when you fill out the contact form on this site.</li>
+              <li><strong>Contact form submissions</strong> — your name, email address, and message when you fill out the contact form on this site.</li>
               <li><strong>Email correspondence</strong> — any information you share when emailing us directly at admin@exzlr.com.</li>
               <li><strong>Usage data</strong> — if analytics are enabled, we may collect anonymised page view data (no personally identifiable information).</li>
             </ul>
@@ -62,7 +62,7 @@ export default function Privacy() {
               Contact form submissions are sent directly to our business email. We use industry-standard encrypted email and store client communication securely. We do not maintain a marketing database.
             </p>
             <p>
-              If you use the EXZLR dashboard product (app.exzlr.com), that platform is powered by Supabase and has its own data handling — covered under separate terms provided at account creation.
+              For client engagements, your server, APIs, and databases are provisioned in your own name on your own infrastructure, so your business data stays under your own accounts.
             </p>
           </section>
 
@@ -109,6 +109,8 @@ export default function Privacy() {
             <p>
               For any privacy-related questions:<br />
               <strong>Email:</strong> <a href="mailto:admin@exzlr.com">admin@exzlr.com</a><br />
+              <strong>Phone:</strong> +91 75050 19910<br />
+              <strong>Location:</strong> Vadodara, India<br />
               <strong>Website:</strong> exzlr.com
             </p>
           </section>

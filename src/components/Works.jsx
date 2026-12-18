@@ -2,21 +2,88 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform, useSpring, useMotionValueEvent, useReducedMotion } from "framer-motion";
-import SmartVideo from "./SmartVideo";
+import { SHOWCASE } from "@/content/site";
 import { useLenis } from "./LenisContext";
 import styles from "./Works.module.css";
 
-const works = [
-  { id:"01", video:"/videos/video1.mp4", pos:{ left:"110vw", top:"30vh", width:"36vw"  }, dir: 1  },
-  { id:"02", video:"/videos/video2.mp4", pos:{ left:"152vw", top:"8vh",  width:"23vw"  }, dir:-1  },
-  { id:"03", video:"/videos/video3.mp4", pos:{ left:"186vw", top:"46vh", width:"32vw"  }, dir: 1  },
-  { id:"04", video:"/videos/video4.mp4", pos:{ left:"222vw", top:"10vh", width:"20vw"  }, dir:-1  },
-  { id:"05", video:"/videos/video6.mp4", pos:{ left:"250vw", top:"44vh", width:"33vw"  }, dir: 1  },
-  { id:"06", video:"/videos/video7.mp4", pos:{ left:"282vw", top:"12vh", width:"27vw"  }, dir:-1  },
+const POS = [
+  { left:"110vw", top:"30vh", width:"36vw" },
+  { left:"152vw", top:"8vh",  width:"23vw" },
+  { left:"186vw", top:"46vh", width:"32vw" },
+  { left:"222vw", top:"10vh", width:"20vw" },
+  { left:"250vw", top:"44vh", width:"33vw" },
+  { left:"282vw", top:"12vh", width:"27vw" },
 ];
+const DIRS = [1, -1, 1, -1, 1, -1];
+
+/* Real captures of the Radar (sample data only), driven by src/content/site.js */
+const works = SHOWCASE.items.map((it, i) => ({ ...it, pos: POS[i], dir: DIRS[i] }));
+
+function Shot({ work, reduced = false }) {
+  const vidRef = useRef(null);
+
+  useEffect(() => {
+    const vid = vidRef.current;
+    if (!vid) return;
+    if (reduced) {
+      vid.pause();
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const p = vid.play();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+          } else {
+            vid.pause();
+          }
+        }
+      },
+      { rootMargin: "240px 0px" }
+    );
+    io.observe(vid);
+    return () => io.disconnect();
+  }, [reduced]);
+
+  return (
+    <>
+      {work.video ? (
+        <video
+          ref={vidRef}
+          loading="lazy"
+          width={1440}
+          height={810}
+          poster={work.image}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label={work.alt}
+          className={styles.shotVideo}
+        >
+          <source src={work.video} type="video/mp4" />
+        </video>
+      ) : (
+        <Image
+          src={work.image}
+          alt={work.alt}
+          fill
+          sizes="(max-width: 900px) 88vw, 36vw"
+          className={styles.shot}
+          loading="lazy"
+          draggable={false}
+        />
+      )}
+      <span className={styles.captionBar}>
+        <span className={styles.caption}>{work.caption}</span>
+      </span>
+    </>
+  );
+}
 
 /* Desktop per-card parallax drift — enters from diagonal, floats while visible */
-function ProjectCard({ work, index, scrollYProgress, videoActive, reduced }) {
+function ProjectCard({ work, index, scrollYProgress, reduced }) {
   const centers = [0.29, 0.38, 0.46, 0.54, 0.60, 0.67];
   const enter = centers[index] || 0.5;
   const startP = Math.max(0, enter - 0.20);
@@ -38,16 +105,11 @@ function ProjectCard({ work, index, scrollYProgress, videoActive, reduced }) {
       style={reduced ? { y: 0, rotate: 0 } : { left: work.pos.left, top: work.pos.top, width: work.pos.width, y: cardY, rotate }}
     >
       <div className={styles.vidWrap}>
-        <SmartVideo src={work.video} className={styles.vid} active={videoActive} />
+        <Shot work={work} reduced={reduced} />
       </div>
     </motion.div>
   );
 }
-
-const CARD_BOUNDS = works.map((w) => ({
-  left: parseFloat(w.pos.left),
-  width: parseFloat(w.pos.width),
-}));
 
 /* Laptop & iPad (> 900px) — preserved verbatim */
 function DesktopWorks({ reduced }) {
@@ -74,36 +136,6 @@ function DesktopWorks({ reduced }) {
 
   const vineY = useTransform(scrollYProgress, [0.75, 1], [50, -150]);
 
-  const [activeMask, setActiveMask] = useState(0);
-  const prevMaskRef = useRef(0);
-
-  const evaluateVisibleCards = () => {
-    const p = scrollYProgress.get();
-    const trackX = panX.get();
-    let mask = 0;
-    if (p >= 0.08 && p <= 0.92) {
-      for (let i = 0; i < CARD_BOUNDS.length; i++) {
-        const screenLeft = CARD_BOUNDS[i].left + trackX;
-        const screenRight = screenLeft + CARD_BOUNDS[i].width;
-        if (screenRight > -35 && screenLeft < 145) {
-          mask |= 1 << i;
-        }
-      }
-    }
-    if (mask !== prevMaskRef.current) {
-      prevMaskRef.current = mask;
-      setActiveMask(mask);
-    }
-  };
-
-  useEffect(() => {
-    evaluateVisibleCards();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useMotionValueEvent(scrollYProgress, "change", evaluateVisibleCards);
-  useMotionValueEvent(panX, "change", evaluateVisibleCards);
-
   return (
     <section ref={ref} id="work" className={styles.scrollSection}>
       <motion.div className={styles.stickyContainer} style={reduced ? undefined : { y: containerY }}>
@@ -129,16 +161,16 @@ function DesktopWorks({ reduced }) {
           aria-hidden="true"
           style={reduced ? undefined : { x: stencilX }}
         >
-          DEPLOY
+          {SHOWCASE.stencil}
         </motion.div>
 
         <motion.div
           className={styles.ambientLabel}
           style={reduced ? undefined : { x: labelX }}
         >
-          <span className="section-label" style={{ marginBottom: 12 }}>Live Deployments · 2020—Present</span>
-          <div className={styles.introTitle}>The<br /><em>Stack.</em></div>
-          <p className={styles.introHint}>Scroll to explore →</p>
+          <span className="section-label" style={{ marginBottom: 12 }}>{SHOWCASE.label}</span>
+          <div className={styles.introTitle}>{SHOWCASE.title}<br /><em>{SHOWCASE.titleEm}</em></div>
+          <p className={styles.introHint}>{SHOWCASE.hintDesktop}</p>
         </motion.div>
 
         <motion.div className={styles.track} style={reduced ? undefined : { x }}>
@@ -148,7 +180,6 @@ function DesktopWorks({ reduced }) {
               work={w}
               index={idx}
               scrollYProgress={scrollYProgress}
-              videoActive={Boolean(activeMask & (1 << idx))}
               reduced={Boolean(reduced)}
             />
           ))}
@@ -254,13 +285,7 @@ const MobileProjectCard = memo(function MobileProjectCard({
         <span className={`${styles.mobileCardDot} ${isFocused ? styles.mobileCardDotLive : ""}`} />
       </div>
       <div className={styles.vidWrap}>
-        <SmartVideo
-          src={work.video}
-          className={styles.vid}
-          active={isFocused}
-          releaseWhenIdle
-          eagerPoster={index < 2}
-        />
+        <Shot work={work} reduced={reduced} />
       </div>
     </motion.div>
   );
@@ -396,7 +421,7 @@ function MobileWorks({ reduced }) {
           aria-hidden="true"
           style={reduced ? undefined : { x: stencilX, y: "-50%" }}
         >
-          DEPLOY
+          {SHOWCASE.stencil}
         </motion.div>
 
         {/* Top header with vertical entrance lift */}
@@ -404,9 +429,9 @@ function MobileWorks({ reduced }) {
           className={styles.ambientLabel}
           style={reduced ? undefined : { y: headerY }}
         >
-          <span className="section-label" style={{ marginBottom: 8 }}>Live Deployments · 2020—Present</span>
-          <div className={styles.introTitle}>The <em>Stack.</em></div>
-          <p className={styles.introHint}>Scroll vertically · Axis glides →</p>
+          <span className="section-label" style={{ marginBottom: 8 }}>{SHOWCASE.label}</span>
+          <div className={styles.introTitle}>{SHOWCASE.title} <em>{SHOWCASE.titleEm}</em></div>
+          <p className={styles.introHint}>{SHOWCASE.hintMobile}</p>
         </motion.div>
 
         {/* 3D Perspective Axis-Change Stage */}

@@ -2,7 +2,7 @@ import Loader from "@/components/Loader";
 import Cursor from "@/components/Cursor";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
-import Works from "@/components/Works";
+import RadarScrollCinema from "@/components/RadarScrollCinema";
 import Testimonials from "@/components/Testimonials";
 import StatementSection from "@/components/StatementSection";
 import Workspace3 from "@/components/Workspace3";
@@ -24,7 +24,7 @@ export default function Home() {
       <BackgroundShift />
       <main>
         <Hero />
-        <Works />
+        <RadarScrollCinema />
         <Testimonials />
         <StatementSection />
         <ProcessTimeline />

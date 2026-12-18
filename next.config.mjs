@@ -53,7 +53,11 @@ const nextConfig = {
           },
         ],
       },
-      // Cache static assets aggressively
+      // Cache static assets aggressively at Cloudflare & Vercel edge
+      {
+        source: "/system/(.*)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
       {
         source: "/videos/(.*)",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],

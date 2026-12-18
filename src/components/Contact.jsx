@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import RevealClip from "./RevealClip";
+import { CONTACT, SITE } from "@/content/site";
 import styles from "./Contact.module.css";
 
 const DASHBOARD_URL = "/coming-soon";
@@ -83,7 +84,7 @@ export default function Contact() {
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
       >
-        <span className="section-label">Get In Touch</span>
+        <span className="section-label">{CONTACT.label}</span>
         <RevealClip>
           <h2 className={styles.title}>Start a <em>conversation.</em></h2>
         </RevealClip>
@@ -99,13 +100,13 @@ export default function Contact() {
       >
         <div className={styles.chatBar}>
           <div className={styles.chatBarDot} />
-          <span>EXZLR</span>
+          <span>{SITE.name}</span>
           <div className={styles.chatBarStatus} />
         </div>
 
         <div ref={chatRef} className={styles.chatFeed}>
           <div className={`${styles.bubble} ${styles.from}`}>
-            Let&apos;s figure out what you need built — and whether I&apos;m the right person to build it.
+            {CONTACT.line}
           </div>
 
           {STEPS.slice(0, step).map((s) => (
@@ -146,7 +147,7 @@ export default function Contact() {
                   marginTop: "14px",
                   padding: "12px 24px",
                   background: "#6cd186",
-                  color: "#0e0d0b",
+                  color: "#030405",
                   textDecoration: "none",
                   fontFamily: "var(--mono)",
                   fontSize: "9px",
@@ -191,12 +192,12 @@ export default function Contact() {
         viewport={{ once: true, margin: "-50px" }}
         transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
       >
-        <a href="mailto:admin@exzlr.com" className={styles.email}>admin@exzlr.com</a>
-        <div className={styles.availability}>admin@exzlr.com</div>
+        <a href={`mailto:${SITE.email}`} className={styles.email}>{SITE.email}</a>
+        <div className={styles.availability}>{SITE.phone} · {SITE.city}</div>
         {/* Fallback if JS fails */}
         <noscript>
-          <a href="mailto:admin@exzlr.com" className={styles.email} style={{ marginTop: 16 }}>
-            Email directly: admin@exzlr.com
+          <a href={`mailto:${SITE.email}`} className={styles.email} style={{ marginTop: 16 }}>
+            Email directly: {SITE.email}
           </a>
         </noscript>
       </motion.div>

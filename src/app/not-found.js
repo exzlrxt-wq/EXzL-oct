@@ -22,8 +22,8 @@ export default function NotFound() {
           </p>
           <div className={nfStyles.actions}>
             <a href="/" className={nfStyles.primary}>Back to home →</a>
-            <a href="/brochure" className={nfStyles.ghost}>Read the brochure</a>
-            <a href="/#contact" className={nfStyles.ghost}>Get in touch</a>
+            <a href="/#radar" className={nfStyles.ghost}>Explore the Radar →</a>
+            <a href="/#contact" className={nfStyles.ghost}>Book a Call</a>
           </div>
         </div>
       </main>

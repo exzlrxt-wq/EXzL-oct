@@ -1,0 +1,384 @@
+/* ══ RADAR SCROLL CINEMA — Zero-Lag Hardware-Composited Optical Video Choreography ══ */
+
+.scrollTrack {
+  position: relative;
+  height: 400vh;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: #000000;
+  overflow: visible;
+}
+
+.anchorAlias {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.stickyStage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  background: #000000;
+  overflow: hidden;
+  contain: layout paint;
+  z-index: 10;
+}
+
+.cinemaAperture {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #000000;
+  border: 1px solid rgba(0, 200, 150, 0);
+  z-index: 1;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.shotImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 48%;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ── Pure Alpha-Composited Optical Bursts & GPU TranslateX Shutter Curtain (No mix-blend-mode) ── */
+.emeraldBloom {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  width: min(520px, 76vw);
+  height: min(520px, 76vw);
+  margin-left: calc(min(520px, 76vw) / -2);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 200, 150, 0.52) 0%,
+    rgba(0, 200, 150, 0.16) 38%,
+    rgba(0, 200, 150, 0) 70%
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Full-width track animated purely via GPU transform: translateX(0% -> 100%) instead of layout `left` */
+.violetCurtainTrack {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.violetCurtainBeam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -56px;
+  width: 112px;
+  background: linear-gradient(
+    to right,
+    rgba(157, 123, 255, 0) 0%,
+    rgba(157, 123, 255, 0.24) 44%,
+    rgba(226, 214, 255, 0.92) 50%,
+    rgba(157, 123, 255, 0.28) 56%,
+    rgba(157, 123, 255, 0) 100%
+  );
+}
+
+.amberFlare {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(500px, 72vw);
+  height: min(500px, 72vw);
+  margin-left: calc(min(500px, 72vw) / -2);
+  margin-top: calc(min(500px, 72vw) / -2);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(229, 169, 60, 0.48) 0%,
+    rgba(229, 169, 60, 0.15) 40%,
+    rgba(229, 169, 60, 0) 72%
+  );
+  pointer-events: none;
+  z-index: 7;
+}
+
+/* ── Surgical Corner Chrome Mask ── */
+.cornerMaskOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+  background:
+    radial-gradient(240px 110px at 100% 0%, #000000 36%, rgba(0, 0, 0, 0.85) 56%, rgba(0, 0, 0, 0) 100%),
+    radial-gradient(240px 110px at 100% 100%, #000000 36%, rgba(0, 0, 0, 0.85) 56%, rgba(0, 0, 0, 0) 100%);
+}
+
+.edgeTopFade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(to bottom, #000000 0%, rgba(0, 0, 0, 0) 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.edgeBottomFade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 110px;
+  background: linear-gradient(to top, #030405 0%, rgba(3, 4, 5, 0) 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ── Right-Edge Vertical Progress + Chapter Rail (Zero backdrop-filter over video) ── */
+.stepRailWrap {
+  position: absolute;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 9;
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.stepRailLine {
+  width: 1.5px;
+  background: rgba(242, 239, 233, 0.14);
+  overflow: hidden;
+  align-self: stretch;
+}
+
+.stepRailFill {
+  width: 100%;
+  height: 100%;
+  transform-origin: top center;
+}
+
+.stepPills {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stepPill {
+  background: rgba(3, 5, 7, 0.88);
+  border: 1px solid rgba(242, 239, 233, 0.14);
+  padding: 5px 9px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: rgba(242, 239, 233, 0.54);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.stepPillActive {
+  font-weight: 600;
+}
+
+/* ── Bottom-Left Spatial Callout & Reticles (Opaque-rich obsidian, zero backdrop-filter blur over 60fps video) ── */
+.spatialCard {
+  position: absolute;
+  left: 56px;
+  bottom: 42px;
+  width: min(380px, 34vw);
+  padding: 22px 24px;
+  background: linear-gradient(180deg, rgba(6, 9, 11, 0.92) 0%, rgba(2, 3, 4, 0.96) 100%);
+  border: 1px solid rgba(242, 239, 233, 0.1);
+  z-index: 8;
+}
+
+.reticle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+}
+
+.reticleTL {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid #00c896;
+  border-left: 1.5px solid #00c896;
+}
+
+.reticleBR {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1.5px solid #00c896;
+  border-right: 1.5px solid #00c896;
+}
+
+.reflectionKickerPill {
+  position: absolute;
+  left: 56px;
+  bottom: 34px;
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  background: rgba(4, 7, 9, 0.92);
+  border: 1px solid rgba(0, 200, 150, 0.26);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(242, 239, 233, 0.88);
+}
+
+.kickerRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(242, 239, 233, 0.68);
+  margin-bottom: 12px;
+}
+
+.specDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.chapterTitle {
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.3vw, 34px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: #f2efe9;
+  margin-bottom: 10px;
+}
+
+.chapterBody {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: rgba(242, 239, 233, 0.72);
+  margin-bottom: 12px;
+}
+
+.chapterMeta {
+  display: block;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── Reduced Motion Static Fallback ── */
+.reducedSection {
+  padding: 80px 56px;
+  background: #000000;
+}
+
+.reducedGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.reducedCard {
+  padding: 18px;
+  border: 1px solid rgba(242, 239, 233, 0.1);
+  background: #050709;
+}
+
+.reducedImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 14px;
+}
+
+/* ══ MOBILE (< 768px) ══ */
+@media (max-width: 767px) {
+  .scrollTrack {
+    height: 340vh;
+  }
+  .shotImg {
+    object-position: 50% 44%;
+  }
+  .reflectionImg {
+    object-position: 50% 50%;
+  }
+  .cornerMaskOverlay {
+    background: none;
+  }
+  .stepRailWrap {
+    right: 12px;
+    top: 76px;
+    transform: none;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .stepRailLine {
+    width: auto;
+    height: 1.5px;
+  }
+  .stepRailFill {
+    transform-origin: left center;
+  }
+  .stepPills {
+    flex-direction: row;
+    gap: 6px;
+  }
+  .spatialCard {
+    left: 14px;
+    right: 14px;
+    bottom: 24px;
+    width: auto;
+    padding: 15px 17px;
+  }
+  .reflectionKickerPill {
+    left: 14px;
+    bottom: 20px;
+    font-size: 8.5px;
+    padding: 6px 10px;
+  }
+  .chapterTitle {
+    font-size: 21px;
+    margin-bottom: 8px;
+  }
+  .chapterBody {
+    font-size: 12.5px;
+    margin-bottom: 8px;
+  }
+  .reducedSection {
+    padding: 48px 16px;
+  }
+  .reducedGrid {
+    grid-template-columns: 1fr;
+  }
+}

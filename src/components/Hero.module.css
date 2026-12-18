@@ -1,36 +1,49 @@
-/* ══ HERO ══ */
+/* ══ HERO — CONTINUUM / EXZLR Beyond. ══ */
 .hero {
-  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 0 56px 130px;
+  padding: 0 56px clamp(96px, 12vh, 136px);
   position: relative;
   overflow: hidden;
+  background: radial-gradient(58% 48% at 50% 82%, rgba(0, 200, 150, 0.06) 0%, transparent 72%), var(--bg);
 }
 
 /* Pause infinite hero animations once scrolled out of view */
 .heroPaused .botPalm,
 .heroPaused .botVine,
 .heroPaused .stencilDesign,
-.heroPaused .title em {
+.heroPaused .title em,
+.heroPaused .scrollDot {
   animation-play-state: paused;
 }
 
-/* \u2500\u2500 Botanical ambient layers \u2500\u2500 */
+/* Bottom dissolve bridge into full-screen #000000 Radar */
+.bottomDissolve {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 140px;
+  background: linear-gradient(to bottom, rgba(3, 4, 5, 0) 0%, #000000 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Botanical ambient layers ── */
 .botPalm {
   position: absolute;
   top: -6%;
   right: -4%;
   width: clamp(260px, 36vw, 540px);
   height: auto;
-  opacity: 0.08;
+  opacity: 0.075;
   mix-blend-mode: screen;
   pointer-events: none;
   z-index: 0;
   transform: scaleX(-1) rotate(-20deg) translateZ(0);
-  filter: sepia(0.4) saturate(1.1) hue-rotate(100deg);
-  /* Animate opacity only so GPU never re-runs CSS filter shaders every frame */
+  filter: sepia(0.25) saturate(1.25) hue-rotate(118deg);
   animation: greenScanPalm 7s ease-in-out infinite;
 }
 
@@ -40,42 +53,25 @@
   top: 50%;
   width: clamp(280px, 42vw, 600px);
   height: auto;
-  opacity: 0.06;
+  opacity: 0.055;
   mix-blend-mode: screen;
   pointer-events: none;
   z-index: 0;
   transform: translateZ(0);
-  filter: sepia(0.4) saturate(1.1) hue-rotate(100deg);
+  filter: sepia(0.25) saturate(1.25) hue-rotate(118deg);
   animation: greenScanVine 7s 1s ease-in-out infinite;
 }
 
-/* Palm: right side fires first (compositor-only opacity pulse) */
 @keyframes greenScanPalm {
-  0%, 100% { opacity: 0.08; }
-  8%       { opacity: 0.14; }
-  22%      { opacity: 0.10; }
+  0%, 100% { opacity: 0.075; }
+  8%       { opacity: 0.13; }
+  22%      { opacity: 0.09; }
 }
 
-/* Vine: left side follows 1s later */
 @keyframes greenScanVine {
-  0%, 100% { opacity: 0.06; }
-  8%       { opacity: 0.11; }
-  22%      { opacity: 0.08; }
-}
-
-.botBird {
-  position: absolute;
-  bottom: -8%;
-  right: -5%;
-  width: clamp(180px, 26vw, 380px);
-  height: auto;
-  opacity: 0.07;
-  mix-blend-mode: screen;
-  pointer-events: none;
-  z-index: 0;
-  transform: scaleX(-1) rotate(15deg) translateZ(0);
-  will-change: transform;
-  filter: blur(0.4px);
+  0%, 100% { opacity: 0.055; }
+  8%       { opacity: 0.10; }
+  22%      { opacity: 0.075; }
 }
 
 .stencilDesign {
@@ -84,34 +80,24 @@
   left: 50%;
   transform: translate(-50%, -50%);
   color: transparent;
-  -webkit-text-stroke: 1px rgba(224, 251, 252, .036);
-  /* Scans 3.5s after palm — sits between palm and vine in the sweep */
+  -webkit-text-stroke: 1px rgba(242, 239, 233, 0.045);
   animation: stencilScan 7s 3.5s ease-in-out infinite;
 }
 
 @keyframes stencilScan {
-  0%   { -webkit-text-stroke: 1px rgba(224, 251, 252, .036); }
-  8%   { -webkit-text-stroke: 1px rgba(108, 209, 134, .18); }
-  22%  { -webkit-text-stroke: 1px rgba(224, 251, 252, .06); }
-  100% { -webkit-text-stroke: 1px rgba(224, 251, 252, .036); }
-}
-
-.badge {
-  font-family: var(--mono);
-  font-size: 9px;
-  text-transform: uppercase;
-  letter-spacing: .22em;
-  color: var(--acid);
-  margin-bottom: 28px;
+  0%   { -webkit-text-stroke: 1px rgba(242, 239, 233, 0.045); }
+  8%   { -webkit-text-stroke: 1px rgba(0, 200, 150, 0.18); }
+  22%  { -webkit-text-stroke: 1px rgba(242, 239, 233, 0.065); }
+  100% { -webkit-text-stroke: 1px rgba(242, 239, 233, 0.045); }
 }
 
 .title {
   font-family: var(--serif);
-  font-size: clamp(52px, 8.5vw, 128px);
+  font-size: clamp(54px, 8.6vw, 132px);
   font-weight: 700;
-  line-height: .9;
-  letter-spacing: -.03em;
-  max-width: 1100px;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  max-width: 1120px;
 }
 
 .title em {
@@ -124,14 +110,10 @@
   will-change: transform, opacity;
 }
 
-
-
 @keyframes focusBreathe {
   0%, 100% { opacity: 1; transform: scale(1) translateZ(0); }
-  50% { opacity: 0.72; transform: scale(1.012) translateZ(0); }
+  50% { opacity: 0.78; transform: scale(1.012) translateZ(0); }
 }
-
-
 
 .line {
   overflow: hidden;
@@ -147,7 +129,7 @@
 }
 
 .ghost {
-  -webkit-text-stroke: 1px rgba(237, 232, 223, .22);
+  -webkit-text-stroke: 1px rgba(242, 239, 233, 0.34);
   color: transparent;
 }
 
@@ -156,19 +138,9 @@
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 24px;
-  margin-top: clamp(120px, 14vw, 200px);
-  border-top: 1px solid var(--border);
+  margin-top: clamp(96px, 12vw, 176px);
+  border-top: 1px solid rgba(242, 239, 233, 0.11);
   padding-top: 28px;
-}
-
-.subItem strong {
-  display: block;
-  font-family: var(--mono);
-  font-size: 8px;
-  text-transform: uppercase;
-  letter-spacing: .22em;
-  color: var(--muted);
-  margin-bottom: 8px;
 }
 
 .symbolInline {
@@ -176,7 +148,7 @@
   font-family: var(--mono);
   font-size: 18px;
   font-style: normal;
-  -webkit-text-stroke: 1px rgba(232, 227, 216, 0.14);
+  -webkit-text-stroke: 1px rgba(0, 200, 150, 0.45);
   color: transparent;
   margin-right: 10px;
   vertical-align: middle;
@@ -185,74 +157,89 @@
 
 .subItem p {
   font-family: var(--serif);
-  font-size: clamp(13px, 1.2vw, 16px);
+  font-size: clamp(15px, 1.35vw, 19px);
   font-style: italic;
-  color: var(--ink2);
-  line-height: 1.6;
+  color: rgba(242, 239, 233, 0.88);
+  line-height: 1.55;
 }
 
-/* Bottom */
-.bottom {
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-end;
-  margin-top: 44px;
-}
-
-.meta {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+.subWhisper {
+  display: block;
+  margin-top: 10px;
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 9px;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  letter-spacing: .2em;
   color: var(--muted);
 }
 
-.avDot {
-  display: inline-flex;
+/* Bottom row */
+.bottom {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 7px;
-  color: var(--acid);
+  margin-top: 40px;
+  gap: 20px;
 }
 
-.avDot::before {
-  content: '';
-  width: 5px;
-  height: 5px;
+.scrollCue {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: rgba(242, 239, 233, 0.62);
+  text-decoration: none;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(242, 239, 233, 0.14);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.scrollCue:hover {
+  color: #f2efe9;
+  border-bottom-color: #00c896;
+}
+
+.scrollDot {
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: var(--acid);
-  animation: dpulse 2s ease infinite;
+  background: #00c896;
+  box-shadow: 0 0 10px rgba(0, 200, 150, 0.85);
+  animation: dpulse 2.2s ease-in-out infinite;
 }
 
 .cta {
   font-family: var(--mono);
   font-size: 9px;
   text-transform: uppercase;
-  letter-spacing: .2em;
+  letter-spacing: 0.2em;
   color: var(--ink);
   text-decoration: none;
-  border: 1px solid var(--border2);
+  border: 1px solid rgba(0, 200, 150, 0.34);
+  background: rgba(0, 200, 150, 0.05);
   padding: 16px 32px;
   position: relative;
   overflow: hidden;
-  transition: color .35s;
+  transition: color 0.35s, border-color 0.35s;
 }
 
 .cta::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   background: var(--acid);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform .45s var(--expo);
+  transition: transform 0.45s var(--expo);
   z-index: -1;
 }
 
 .cta:hover {
-  color: var(--bg);
+  color: #030405;
+  border-color: var(--acid);
 }
 
 .cta:hover::before {
@@ -262,7 +249,7 @@
 /* ══ RESPONSIVE ══ */
 @media (max-width: 1000px) {
   .hero {
-    padding: 0 24px 100px;
+    padding: 0 24px 92px;
   }
   .subGrid {
     grid-template-columns: 1fr;
@@ -271,14 +258,12 @@
 
 @media (max-width: 768px) {
   .hero {
-    /* Compact top-anchored hero on mobile — eliminates the ~500px dead void and lets The Stack peek right below */
     justify-content: flex-start;
-    padding: 96px 20px 44px;
-    min-height: auto;
+    padding: 108px 20px 64px;
+    min-height: 92svh;
   }
   .botPalm,
-  .botVine,
-  .botBird {
+  .botVine {
     filter: none !important;
   }
   .botPalm {
@@ -289,11 +274,14 @@
   }
   .botVine {
     width: clamp(160px, 50vw, 240px);
-    top: 30%;
+    top: 34%;
     opacity: 0.06;
   }
+  .stencilDesign {
+    display: none;
+  }
   .title {
-    font-size: clamp(46px, 14vw, 68px);
+    font-size: clamp(48px, 14vw, 72px);
     line-height: 0.92;
     letter-spacing: -0.025em;
   }
@@ -301,59 +289,44 @@
     padding: 2px 8px;
     margin: -2px -8px;
   }
-  .stencilDesign {
-    display: none;
-  }
-  .badge {
-    margin-bottom: 18px;
-  }
-  /* subGrid on mobile: collapse all 3 cols to 1, hide blank spacer divs */
   .subGrid {
     grid-template-columns: 1fr;
     gap: 12px;
-    margin-top: 24px;
-    padding-top: 18px;
+    margin-top: 36px;
+    padding-top: 20px;
   }
-  /* Show only the content cell (middle one), hide the two blank spacer divs */
   .subGrid > div:first-child,
   .subGrid > div:last-child:not(.subItem) {
     display: none;
   }
+  .subItem p {
+    font-size: 16px;
+  }
   .bottom {
-    margin-top: 24px;
+    margin-top: 28px;
     flex-direction: column-reverse;
     align-items: flex-start;
-    gap: 16px;
+    gap: 18px;
   }
   .cta {
     width: 100%;
     text-align: center;
     padding: 14px 20px;
   }
+  .scrollCue {
+    width: 100%;
+    justify-content: center;
+    border-bottom: none;
+    padding: 6px 0;
+  }
 }
 
 @media (max-width: 480px) {
   .hero {
-    padding: 86px 16px 36px;
+    padding: 96px 16px 56px;
   }
   .title {
-    font-size: clamp(42px, 14vw, 58px);
+    font-size: clamp(44px, 14.5vw, 60px);
     line-height: 0.9;
   }
-  .subGrid {
-    margin-top: 20px;
-    padding-top: 16px;
-    gap: 10px;
-  }
-  .subItem p {
-    font-size: 14px;
-  }
-  .badge {
-    font-size: 8px;
-    margin-bottom: 14px;
-  }
-  .bottom {
-    margin-top: 20px;
-  }
 }
-

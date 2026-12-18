@@ -61,8 +61,8 @@ export default function ConsultingTools() {
       <div className={styles.header}>
         <div className={styles.eyebrow}>Stack</div>
         <p className={styles.intro}>
-          Every tool below is something I&apos;ve deployed in production — not just experimented with.
-          I pick based on what fits your infrastructure, budget, and team.
+          Tools and APIs we integrate on your own server.
+          Everything runs under accounts in your own name — we connect what fits your business.
         </p>
       </div>
 

@@ -2,18 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Pre-bake a tiny 128x128 film-grain tile once on mount instead of running
-// a full-viewport SVG feTurbulence filter over every composited frame.
-// Skip on mobile/coarse-pointer viewports so fullscreen soft-light blending never slows touch scroll or 60fps video.
+// Pre-bake a tiny 128x128 monochrome alpha grain tile once on mount.
+// Uses pure source-over alpha compositing (NO mix-blend-mode) so laptops and
+// Retina displays never pay full-viewport framebuffer readback cost over 60fps video.
 export default function GrainOverlay() {
   const ref = useRef(null);
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
-    const isMobileOrCoarse =
+    const skip =
       typeof window !== "undefined" &&
-      window.matchMedia("(max-width: 900px), (pointer: coarse)").matches;
-    if (!isMobileOrCoarse) {
+      window.matchMedia("(max-width: 900px), (pointer: coarse), (prefers-reduced-motion: reduce)").matches;
+    if (!skip) {
       setEnabled(true);
     }
   }, []);
@@ -33,11 +33,11 @@ export default function GrainOverlay() {
     const img = ctx.createImageData(size, size);
     const data = img.data;
     for (let i = 0; i < data.length; i += 4) {
-      const v = (Math.random() * 255) | 0;
-      data[i] = v;
-      data[i + 1] = v;
-      data[i + 2] = v;
-      data[i + 3] = 255;
+      const bright = Math.random() > 0.5 ? 255 : 0;
+      data[i] = bright;
+      data[i + 1] = bright;
+      data[i + 2] = bright;
+      data[i + 3] = (Math.random() * 14) | 0;
     }
     ctx.putImageData(img, 0, 0);
     el.style.backgroundImage = `url("${canvas.toDataURL("image/png")}")`;
@@ -56,9 +56,7 @@ export default function GrainOverlay() {
         pointerEvents: "none",
         backgroundRepeat: "repeat",
         backgroundSize: "128px 128px",
-        // Soft-light prevents lifting deep black levels on dark UI videos while keeping film grain on midtones
-        mixBlendMode: "soft-light",
-        opacity: 0.028,
+        opacity: 0.55,
       }}
     />
   );

@@ -8,11 +8,11 @@ export default function ConsultingClosing() {
   return (
     <section className={styles.closing}>
       <h2 className={styles.closingLine}>
-        The best companies don&apos;t need more people.<br />
-        <span style={{ color: "var(--accent)", fontStyle: "italic" }}>They need better systems.</span>
+        A digital reflection of your business.<br />
+        <span style={{ color: "var(--accent)", fontStyle: "italic" }}>With automations you approve.</span>
       </h2>
       <p className={styles.closingSub}>
-        I find what&apos;s broken, build the fix, and make sure it keeps running.
+        Start with a free business audit. See the Radar demo and open pricing before you commit.
       </p>
       <div className={styles.ctaRow} style={{ justifyContent: "center", gap: "16px", flexWrap: "wrap" }}>
         <a href="/#contact" className={styles.btnPrimary}>Start with a free audit &rarr;</a>

@@ -35,54 +35,54 @@ function Reveal({ children, delay = 0, className = "" }) {
 const workspaces = [
   {
     num: "01",
-    name: "Content System",
-    tag: "Workspace 1",
-    desc: "Your AI content engine. Calendar, scheduling, social media, email campaigns — drafted, queued, and shipped with AI as your assistant.",
-    detail: "AI is assistive only — generates ideas and copy, never posts autonomously. You stay in control.",
+    name: "Reflection",
+    tag: "Layer 01",
+    desc: "The brain over everything. It remembers your business rules and past yes or no decisions, asks three or four questions about your day, and puts three options in front of you.",
+    detail: "Inputs via text, photos, and files (voice planned) — nothing goes live without your yes or no.",
   },
   {
     num: "02",
-    name: "Business System",
-    tag: "Workspace 2",
-    desc: "CRM, pipelines, billing, invoicing, client onboarding, project management — your entire operation wired together in one graph.",
-    detail: "AI handles decision support — summarises, drafts, suggests. Every action is yours to approve.",
+    name: "Engines",
+    tag: "Layer 02",
+    desc: "The systems doing the work: Social Media, Lead & Client Relations, Sales & CRM, Support Desk, Finance & Ops, and HR & Admin — mapped to your Radar.",
+    detail: "Modules are switched on one at a time. Anything not yet live is clearly labelled planned.",
   },
   {
     num: "03",
-    name: "Company System",
-    tag: "Workspace 3",
-    desc: "Deploy AI agents as actual employees. Each department gets agents: HR, Sales, Marketing, Finance, Operations — running 24/7 within bounded permissions.",
-    detail: "Every agent has a permission table, a cost cap, an escalation threshold, and a full audit trail. Autonomous, but accountable.",
+    name: "Automations",
+    tag: "Layer 03",
+    desc: "Small modular skills inside every engine, added or removed anytime. Every month the system suggests one new automation tailored to your workflow.",
+    detail: "Say yes, and we quote, build, and plug it in. Changes are open and straightforward.",
   },
 ];
 
 const modules = [
-  { id: "01", name: "CRM",       desc: "Lead management, contact database, deal pipelines, AI lead scoring 0–100.",  ws: "W2" },
-  { id: "02", name: "Marketing", desc: "Content calendar, social scheduling, email campaigns, AI-drafted weekly plans.", ws: "W1" },
-  { id: "03", name: "Commerce",  desc: "Product catalog, orders, checkout, abandoned cart recovery — fully automated.", ws: "W2" },
-  { id: "04", name: "Billing",   desc: "Invoices, subscriptions, payment collection, dunning sequences.",               ws: "W2" },
-  { id: "05", name: "Academy",   desc: "Course creation, student progress, certificates, completion-triggered upsells.", ws: "W1/W2" },
-  { id: "06", name: "Support",   desc: "Ticket system, auto-triage by severity, knowledge base, SLA tracking.",         ws: "W2" },
-  { id: "07", name: "Projects",  desc: "Task boards, milestones, time tracking, AI-written client status updates.",     ws: "W2" },
-  { id: "08", name: "HR",        desc: "Employee onboarding, document vault, department setup, agent bootstrapping.",   ws: "W2/W3" },
-  { id: "09", name: "Analytics", desc: "Cross-module dashboards, AI-generated 'what changed and why' weekly reports.",  ws: "W1/W2/W3" },
-  { id: "10", name: "Cortex",    desc: "The invisible kernel — event bus, permission tables, system health, ops brain.", ws: "Core" },
+  { id: "01", name: "Reflection",       desc: "Asks 3–4 daily questions, remembers rules and past approvals, suggests 3 options.", ws: "Core" },
+  { id: "02", name: "Social Media",     desc: "Drafts posts in your brand voice for owner review before publishing.",               ws: "Planned" },
+  { id: "03", name: "Lead & Clients",   desc: "Captures enquiries and prepares follow-up drafts for your yes or no.",               ws: "Planned" },
+  { id: "04", name: "Sales & CRM",      desc: "Tracks quotes, pipelines, and invoices in one place on your server.",               ws: "Planned" },
+  { id: "05", name: "Support Desk",     desc: "Prepares first replies for client channels, gated by your approval.",                ws: "Planned" },
+  { id: "06", name: "Finance & Ops",    desc: "Payment reminder drafts and weekly operational summaries.",                         ws: "Planned" },
+  { id: "07", name: "HR & Admin",       desc: "Onboarding checklists and routine internal paperwork.",                             ws: "Planned" },
+  { id: "08", name: "Decision Memory",  desc: "Logs every yes, no, and edit so future drafts match how you decide.",               ws: "Core" },
+  { id: "09", name: "Elixir Synopsis",  desc: "Sunday report of real activity, approvals, and open-book AI & server cost.",        ws: "Core" },
+  { id: "10", name: "Safety Switch",    desc: "Tracks module states on the Radar and pauses workflows on error.",                  ws: "Core" },
 ];
 
 const agentTiers = [
-  { tier: "Reactive",      desc: "Responds to a single trigger. Fires once, acts, logs.",       eg: "Lead scorer, invoice reminder, ticket classifier" },
-  { tier: "Proactive",     desc: "Runs on a schedule. Takes initiative without being asked.",    eg: "Content calendar builder, pipeline health checker" },
-  { tier: "Orchestrator",  desc: "Manages other agents. Assigns work, monitors, escalates.",    eg: "HR agent bootstraps your entire company structure" },
+  { tier: "Daily Check-in",   desc: "Reflection asks 3–4 questions and suggests 3 concrete options.",         eg: "Text, photos, and files today; voice planned" },
+  { tier: "Owner Approval",   desc: "Every draft waits in your queue until you choose yes, no, or edit.",     eg: "Nothing posts, sends, or runs unapproved" },
+  { tier: "Sunday Elixir",    desc: "Weekly synopsis of real counts, run cost, and one new skill idea.",      eg: "Open-book fuel gauge for your system" },
 ];
 
 const layers = [
-  { n: "1", name: "UI Shell",            note: "Graph canvas, workspace switcher, node editor" },
-  { n: "2", name: "API Gateway + Auth",  note: "Identity, RBAC, rate limiting" },
-  { n: "3", name: "AI Orchestration",    note: "Intent routing, agent dispatch, context memory" },
-  { n: "4", name: "Event Bus",           note: "Node-to-node communication, real-time state" },
-  { n: "5", name: "Workflow Engine",     note: "DAG executor, cron scheduler, trigger registry" },
-  { n: "6", name: "Data Layer",          note: "Postgres + Redis + pgvector + Blob storage" },
-  { n: "7", name: "Integration Layer",   note: "OAuth connectors, webhooks, third-party APIs" },
+  { n: "1", name: "Radar UI",            note: "Graph view of your business modules and live states" },
+  { n: "2", name: "Reflection Layer",    note: "Daily questions, three options, brand rule context" },
+  { n: "3", name: "Decision Memory",     note: "Stores past yes/no approvals and preferences" },
+  { n: "4", name: "Approval Gate",       note: "Human yes/no checkpoint before any external action" },
+  { n: "5", name: "Workflow Engine",     note: "Modular n8n automations inside your Engines" },
+  { n: "6", name: "Elixir Cost Log",     note: "Tracks AI token spend and server run costs weekly" },
+  { n: "7", name: "Client Server",       note: "One server per client, bought in your own name" },
 ];
 
 /* ── page ──────────────────────────────────────────────────── */
@@ -121,7 +121,7 @@ export default function ComingSoon() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
           >
-            EXZLR OS — Early Access
+            EXZLR Radar — Preview
           </motion.span>
 
           <motion.h1
@@ -130,7 +130,7 @@ export default function ComingSoon() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
-            Your company,<br />as a graph.
+            Business,<br />unmanned.
           </motion.h1>
 
           <motion.p
@@ -139,8 +139,8 @@ export default function ComingSoon() {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.9, duration: 0.7 }}
           >
-            A modular AI-driven operating system for your business.<br />
-            Not just tools — a full company on a canvas.
+            A digital reflection of your business, with a system of automations running under it.<br />
+            24/7, on your own server.
           </motion.p>
 
           <motion.div
@@ -149,7 +149,7 @@ export default function ComingSoon() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.1, duration: 0.6 }}
           >
-            <a href="/#contact" className="cs-btn-primary">Request Early Access →</a>
+            <a href="/#contact" className="cs-btn-primary">Book a Free Audit →</a>
             <a href="#workspaces" className="cs-btn-ghost">See how it works ↓</a>
           </motion.div>
         </div>
@@ -167,18 +167,17 @@ export default function ComingSoon() {
       {/* ── 2. WHAT IS IT ── */}
       <section className="cs-section cs-what">
         <Reveal>
-          <span className="cs-section-tag">What is EXZLR OS?</span>
+          <span className="cs-section-tag">What is EXZLR?</span>
         </Reveal>
         <Reveal delay={0.1}>
           <h2 className="cs-h2">
-            One canvas.<br />Your entire operation.
+            One Radar.<br />Your own server.
           </h2>
         </Reveal>
         <Reveal delay={0.2}>
           <p className="cs-body-lg">
-            Most businesses run on 12 disconnected SaaS tools that don't talk to each other.
-            EXZLR OS replaces them with a single visual node-graph where every department,
-            workflow, and AI agent is connected — and you can see it all in one place.
+            EXZLR sets up a digital reflection of your business with a system of automations under it.
+            You buy the server, APIs, and tools directly in your own name — and nothing goes live without your yes or no.
           </p>
         </Reveal>
 
@@ -190,10 +189,10 @@ export default function ComingSoon() {
           viewport={{ once: true, margin: "-60px" }}
         >
           {[
-            { n: "10", l: "Modules" },
-            { n: "3",  l: "Workspaces" },
-            { n: "7",  l: "System Layers" },
-            { n: "∞",  l: "Agent capacity" },
+            { n: "03",  l: "System Layers" },
+            { n: "01",  l: "Server per Client" },
+            { n: "2–3", l: "Weeks · 3 Meetings" },
+            { n: "01",  l: "Monthly New Skill" },
           ].map(s => (
             <motion.div key={s.l} className="cs-stat" variants={fadeUp}>
               <span className="cs-stat-n">{s.n}</span>
@@ -205,14 +204,14 @@ export default function ComingSoon() {
 
       {/* ── 3. THREE WORKSPACES ── */}
       <section className="cs-section" id="workspaces">
-        <Reveal><span className="cs-section-tag">The Three Workspaces</span></Reveal>
+        <Reveal><span className="cs-section-tag">System Over System</span></Reveal>
         <Reveal delay={0.1}>
-          <h2 className="cs-h2">Built to grow with you.</h2>
+          <h2 className="cs-h2">Three layers, one engine.</h2>
         </Reveal>
         <Reveal delay={0.15}>
           <p className="cs-body">
-            Start with content. Add operations. Deploy AI agents when you're ready.<br />
-            Each workspace unlocks the next level of autonomy.
+            Reflection remembers and asks. Engines organize the work.<br />
+            Automations are modular skills you add or remove anytime.
           </p>
         </Reveal>
 
@@ -236,13 +235,13 @@ export default function ComingSoon() {
 
       {/* ── 4. 10 MODULES ── */}
       <section className="cs-section cs-modules-section" id="modules">
-        <Reveal><span className="cs-section-tag">The 10 Modules</span></Reveal>
+        <Reveal><span className="cs-section-tag">Radar Modules</span></Reveal>
         <Reveal delay={0.1}>
-          <h2 className="cs-h2">Every node is a business system.</h2>
+          <h2 className="cs-h2">Every node is a business module.</h2>
         </Reveal>
         <Reveal delay={0.15}>
           <p className="cs-body">
-            Each module lives as a node on the canvas. Connect them. Automate between them. Let agents run them.
+            Modules go live one at a time on your server. Anything not yet built or connected is labelled planned on your Radar.
           </p>
         </Reveal>
 
@@ -268,22 +267,22 @@ export default function ComingSoon() {
 
       {/* ── 5. AI AGENTS ── */}
       <section className="cs-section cs-agents-section" id="agents">
-        <Reveal><span className="cs-section-tag">The Agent Model</span></Reveal>
+        <Reveal><span className="cs-section-tag">The Approval Loop</span></Reveal>
         <Reveal delay={0.1}>
           <h2 className="cs-h2">
-            Not chatbots.<br />AI employees.
+            Prepared by AI.<br />Approved by you.
           </h2>
         </Reveal>
         <Reveal delay={0.15}>
           <p className="cs-body">
-            Every agent has a role, a permission table, a cost cap per day, and an escalation threshold.
-            They log every action. They can't go rogue. They can't exceed their budget. They exist to work — not to surprise you.
+            Every workflow runs through a strict approval gate. Reflection prepares drafts from your rules, waits for your yes or no,
+            and reports everything in your Sunday Elixir synopsis.
           </p>
         </Reveal>
 
         <div className="cs-agent-anatomy">
           <Reveal delay={0.1}>
-            <h3 className="cs-sub-h">How an agent thinks</h3>
+            <h3 className="cs-sub-h">How a task moves</h3>
           </Reveal>
           <motion.div
             className="cs-agent-steps"
@@ -293,11 +292,11 @@ export default function ComingSoon() {
             viewport={{ once: true }}
           >
             {[
-              { n: "①", l: "Trigger",      d: "Webhook, cron job, or event bus message" },
-              { n: "②", l: "Memory Read",  d: "Pulls context from Postgres + vector DB" },
-              { n: "③", l: "LLM Call",     d: "Routes to the right AI provider for the task" },
-              { n: "④", l: "Tool Exec",    d: "Writes to DB, sends email, calls an API" },
-              { n: "⑤", l: "Memory Write", d: "Logs the action for audit trail + learning" },
+              { n: "①", l: "Input",          d: "You share notes, photos, or files — or a module triggers on schedule" },
+              { n: "②", l: "Memory Read",    d: "Reflection checks your business rules and past yes/no choices" },
+              { n: "③", l: "Three Options",  d: "Prepares drafts and puts three clear options in front of you" },
+              { n: "④", l: "Owner Yes / No", d: "Nothing posts or sends until you choose yes, edit, or park it" },
+              { n: "⑤", l: "Run & Elixir",   d: "Approved skill runs and logs activity and cost to Sunday synopsis" },
             ].map((s) => (
               <motion.div key={s.n} className="cs-agent-step" variants={fadeUp}>
                 <span className="cs-step-n">{s.n}</span>
@@ -312,7 +311,7 @@ export default function ComingSoon() {
 
         <div className="cs-agent-tiers">
           <Reveal delay={0.1}>
-            <h3 className="cs-sub-h">Three tiers of autonomy</h3>
+            <h3 className="cs-sub-h">The weekly rhythm</h3>
           </Reveal>
           <motion.div
             className="cs-tier-grid"
@@ -323,7 +322,7 @@ export default function ComingSoon() {
           >
             {agentTiers.map((t, i) => (
               <motion.div key={t.tier} className="cs-tier-card" variants={fadeUp}>
-                <span className="cs-tier-n">Tier {i + 1}</span>
+                <span className="cs-tier-n">Step {i + 1}</span>
                 <h4 className="cs-tier-name">{t.tier}</h4>
                 <p className="cs-tier-desc">{t.desc}</p>
                 <p className="cs-tier-eg">{t.eg}</p>
@@ -335,12 +334,12 @@ export default function ComingSoon() {
 
       {/* ── 6. ARCHITECTURE ── */}
       <section className="cs-section cs-arch-section" id="architecture">
-        <Reveal><span className="cs-section-tag">Architecture</span></Reveal>
+        <Reveal><span className="cs-section-tag">Client-Owned Stack</span></Reveal>
         <Reveal delay={0.1}>
-          <h2 className="cs-h2">7 layers. One system.</h2>
+          <h2 className="cs-h2">7 parts. On your server.</h2>
         </Reveal>
         <Reveal delay={0.15}>
-          <p className="cs-body">Built on Postgres + pgvector + Redis + BullMQ. Fastify API, Next.js frontend, Turborepo monorepo. Production-grade from day one.</p>
+          <p className="cs-body">Built with Next.js, Fastify, Postgres, and n8n on infrastructure you own in your name. One server per client, open-book run cost.</p>
         </Reveal>
 
         <motion.div
@@ -362,9 +361,9 @@ export default function ComingSoon() {
 
       {/* ── 7. PRICING ── */}
       <section className="cs-section" id="pricing">
-        <Reveal><span className="cs-section-tag">Pricing</span></Reveal>
+        <Reveal><span className="cs-section-tag">Commercial Model</span></Reveal>
         <Reveal delay={0.1}>
-          <h2 className="cs-h2">Start simple. Scale deep.</h2>
+          <h2 className="cs-h2">Open pricing. No lock-in.</h2>
         </Reveal>
 
         <motion.div
@@ -375,16 +374,16 @@ export default function ComingSoon() {
           viewport={{ once: true, margin: "-60px" }}
         >
           {[
-            { name: "Starter",    ws: "Workspace 1", for: "Freelancers & solopreneurs", items: ["Content System", "Social scheduling", "AI content assistant", "1 workspace"], cta: "Request access" },
-            { name: "Growth",     ws: "Workspace 1 + 2", for: "Small teams & agencies", items: ["Everything in Starter", "CRM & pipelines", "Billing & invoicing", "Project management"], cta: "Request access", featured: true },
-            { name: "Enterprise", ws: "All 3 Workspaces", for: "Companies running on AI", items: ["Everything in Growth", "AI agent deployment", "Autonomous departments", "Full audit trail"], cta: "Talk to us" },
+            { name: "Audit & Demo",     ws: "Step 01 · Free",        for: "Before you commit",             items: ["Free business audit", "Live Radar walkthrough", "Identify first bottleneck", "Open pricing quote upfront"], cta: "Book free audit" },
+            { name: "Build & Delivery", ws: "Step 02 · 2–3 Weeks",   for: "Written agreement + 50% advance", items: ["Client buys server & APIs directly", "Kickoff, midway & delivery meetings", "Reflection + initial Engines", "Balance paid at delivery"], cta: "Start a project", featured: true },
+            { name: "Growth & Elixir",  ws: "Step 03 · Monthly",     for: "Ongoing ownership",             items: ["Weekly Sunday Elixir synopsis", "Open-book AI & server run cost", "1 new automation suggested monthly", "Optional hourly changes, quoted first"], cta: "Talk to us" },
           ].map((p) => (
             <motion.div
               key={p.name}
               className={`cs-pricing-card ${p.featured ? "cs-pricing-featured" : ""}`}
               variants={fadeUp}
             >
-              {p.featured && <span className="cs-pricing-badge">Most Popular</span>}
+              {p.featured && <span className="cs-pricing-badge">Core Build</span>}
               <span className="cs-pricing-tier">{p.name}</span>
               <span className="cs-pricing-ws">{p.ws}</span>
               <p className="cs-pricing-for">{p.for}</p>
@@ -401,18 +400,18 @@ export default function ComingSoon() {
       <section className="cs-section cs-cta-section">
         <Reveal>
           <h2 className="cs-h2-lg">
-            Something is running.<br />
-            <em style={{ color: "#6cd186" }}>It just isn't you.</em>
+            Business, unmanned.<br />
+            <em style={{ color: "#6cd186" }}>Nothing goes live without you.</em>
           </h2>
         </Reveal>
         <Reveal delay={0.15}>
           <p className="cs-body">
-            EXZLR OS is in private early access. Join the list and get first access when we open.
+            Book a free business audit in Vadodara or online. See the Radar demo and open pricing before you commit.
           </p>
         </Reveal>
         <Reveal delay={0.25}>
           <div className="cs-cta-actions">
-            <a href="/#contact" className="cs-btn-primary cs-btn-lg">Get Early Access →</a>
+            <a href="/#contact" className="cs-btn-primary cs-btn-lg">Book Free Audit →</a>
             <Link href="/" className="cs-btn-ghost">← Back to exzlr.com</Link>
           </div>
         </Reveal>
@@ -429,7 +428,7 @@ export default function ComingSoon() {
           align-items: center;
           justify-content: center;
           overflow: hidden;
-          background: #0b0a09;
+          background: #030405;
         }
         .cs-video {
           position: absolute;
@@ -447,8 +446,8 @@ export default function ComingSoon() {
           inset: 0;
           z-index: 1;
           background:
-            radial-gradient(ellipse 80% 70% at 50% 50%, rgba(11,10,9,0.35) 0%, rgba(11,10,9,0.82) 100%),
-            linear-gradient(to bottom, rgba(11,10,9,0.7) 0%, rgba(11,10,9,0) 25%, rgba(11,10,9,0) 70%, rgba(11,10,9,0.9) 100%);
+            radial-gradient(ellipse 80% 70% at 50% 50%, rgba(3,4,5,0.35) 0%, rgba(3,4,5,0.82) 100%),
+            linear-gradient(to bottom, rgba(3,4,5,0.7) 0%, rgba(3,4,5,0) 25%, rgba(3,4,5,0) 70%, rgba(3,4,5,0.9) 100%);
         }
         .cs-hero-content {
           position: relative;
@@ -497,7 +496,7 @@ export default function ComingSoon() {
           display: inline-block;
           padding: 14px 32px;
           background: #6cd186;
-          color: #0b0a09;
+          color: #030405;
           font-family: var(--font-mono), 'JetBrains Mono', monospace;
           font-size: 12px;
           font-weight: 500;
@@ -545,12 +544,12 @@ export default function ComingSoon() {
 
         /* ── SECTIONS ── */
         .cs-section {
-          background: #0b0a09;
+          background: #030405;
           padding: clamp(80px, 10vw, 140px) clamp(24px, 8vw, 120px);
           border-top: 1px solid rgba(232,227,216,0.06);
         }
         .cs-what {
-          background: #0d0c0b;
+          background: #07090c;
         }
         .cs-section-tag {
           display: inline-block;
@@ -700,7 +699,7 @@ export default function ComingSoon() {
         .cs-ws-card:hover .cs-ws-bar { width: 100%; }
 
         /* MODULES */
-        .cs-modules-section { background: #0d0c0b; }
+        .cs-modules-section { background: #07090c; }
         .cs-module-grid {
           display: grid;
           grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -709,7 +708,7 @@ export default function ComingSoon() {
           border: 1px solid rgba(232,227,216,0.06);
         }
         .cs-module-card {
-          background: #0b0a09;
+          background: #030405;
           padding: 28px 24px;
           border-right: 1px solid rgba(232,227,216,0.06);
           border-bottom: 1px solid rgba(232,227,216,0.06);
@@ -748,7 +747,7 @@ export default function ComingSoon() {
         }
 
         /* AGENTS */
-        .cs-agents-section { background: #0b0a09; }
+        .cs-agents-section { background: #030405; }
         .cs-agent-anatomy { margin-top: 48px; }
         .cs-agent-steps {
           display: flex;
@@ -830,7 +829,7 @@ export default function ComingSoon() {
         }
 
         /* ARCHITECTURE */
-        .cs-arch-section { background: #0d0c0b; }
+        .cs-arch-section { background: #07090c; }
         .cs-layers {
           display: flex;
           flex-direction: column;
@@ -899,7 +898,7 @@ export default function ComingSoon() {
           letter-spacing: 0.16em;
           text-transform: uppercase;
           background: #6cd186;
-          color: #0b0a09;
+          color: #030405;
           padding: 4px 10px;
           border-radius: 0 0 3px 3px;
         }
@@ -947,7 +946,7 @@ export default function ComingSoon() {
         /* FINAL CTA */
         .cs-cta-section {
           text-align: center;
-          background: #0d0c0b;
+          background: #07090c;
           display: flex;
           flex-direction: column;
           align-items: center;

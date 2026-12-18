@@ -1,41 +1,41 @@
 /* ══ DESIGN TOKENS ══ */
 :root {
-  --bg: #0b0a09;
-  --bg2: #0d0c0b;
-  --bg3: #100f0e;
-  --ink: #e8e3d8;
-  --ink2: rgba(232, 227, 216, .45);
+  --bg: #030405;
+  --bg2: #07090c;
+  --bg3: #0c1015;
+  --ink: #F2EFE9;
+  --ink2: rgba(242, 239, 233, 0.72);
   
-  /* ── Rainforest Hardened Palette (Premium Glossy Olive/Emerald) ── */
-  --moss: #607554;          /* Velvet Olive Moss */
-  --forest: #132a1b;        /* Midnight Forest */
-  --vine: #508c60;          /* Satin Sage-Emerald */
-  --rainforest-dark: #07150c; /* Black-Pine */
+  /* ── EXZLR Obsidian Optical Palette ── */
+  --moss: #00C896;
+  --forest: #081814;
+  --vine: #00A87E;
+  --rainforest-dark: #030405;
   
-  --olive-light: #b4cba5;   /* Olive Light */
-  --olive-med: #768c5b;     /* Olive Medium */
-  --olive-dark: #3e522c;    /* Olive Dark */
+  --olive-light: #7CEFD0;
+  --olive-med: #00C896;
+  --olive-dark: #006B50;
   
-  --acid: #5f8a6b;          /* Luminous Satin Sage/Olive */
-  --acid-dim: rgba(95, 138, 107, 0.08);
+  --acid: #00C896;
+  --acid-dim: rgba(0, 200, 150, 0.09);
   
-  /* Premium Satin & Metallic Gradients */
-  --gradient-forest: linear-gradient(135deg, #508c60 0%, #1c3822 60%, #07150c 100%);
-  --gradient-moss: linear-gradient(to right, #9bb892 0%, #6e8c6b 35%, #508c60 70%, #1a3621 100%);
+  /* Optical gradients */
+  --gradient-forest: linear-gradient(135deg, #00C896 0%, #09241C 60%, #030405 100%);
+  --gradient-moss: linear-gradient(to right, #A7F3D0 0%, #00C896 45%, #008A68 78%, #071A14 100%);
   
   /* Luminous text and element satin gradients */
-  --gradient-text-accent: linear-gradient(135deg, #c0d8b0 0%, #82a884 50%, #466c4a 100%);
-  --gradient-text-olive: linear-gradient(135deg, #d3e2c6 0%, #829a67 50%, #42582f 100%);
-  --gradient-text-emerald: linear-gradient(135deg, #a7d3b5 0%, #508c60 60%, #1f4228 100%);
+  --gradient-text-accent: linear-gradient(135deg, #F4F2EC 0%, #6BF0C8 48%, #00C896 100%);
+  --gradient-text-olive: linear-gradient(135deg, #F4F2EC 0%, #7CEFD0 50%, #00C896 100%);
+  --gradient-text-emerald: linear-gradient(135deg, #D6FFF1 0%, #00C896 60%, #007A5B 100%);
   
-  /* Glossy glassmorphic panels */
-  --glossy-panel: linear-gradient(180deg, rgba(96, 140, 105, 0.05) 0%, rgba(13, 29, 18, 0.22) 100%);
+  /* Smoked obsidian optical panels */
+  --glossy-panel: linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(4, 6, 8, 0.88) 100%);
   
-  --border: rgba(255, 255, 255, .03);
-  --border2: rgba(96, 140, 105, 0.16);
-  --border-glossy: rgba(120, 160, 130, 0.22);
+  --border: rgba(242, 239, 233, 0.075);
+  --border2: rgba(0, 200, 150, 0.24);
+  --border-glossy: rgba(242, 239, 233, 0.14);
   
-  --muted: #4f584e; /* Earthy olive-grey */
+  --muted: #8A9692;
   
   --serif: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
   --sans: var(--font-syne), 'Syne', sans-serif;
@@ -154,9 +154,9 @@ section {
 
 .section-label {
   font-family: var(--mono);
-  font-size: 7px;
+  font-size: 9px;
   text-transform: uppercase;
-  letter-spacing: .3em;
+  letter-spacing: .26em;
   color: var(--muted);
   margin-bottom: 10px;
 }
@@ -293,10 +293,10 @@ section {
 
 /* ══ RESPONSIVE — Mobile ══ */
 @media (max-width: 768px) {
-  /* Improve legibility of subtle olive/muted copy on small mobile screens without altering desktop */
+  /* High-contrast legibility on mobile dark surfaces */
   :root {
-    --muted: #7b8779;
-    --ink2: rgba(232, 227, 216, 0.65);
+    --muted: #9DA8A4;
+    --ink2: rgba(242, 239, 233, 0.78);
   }
 }
 

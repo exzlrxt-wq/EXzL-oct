@@ -2,6 +2,7 @@ import "./globals.css";
 import SmoothScrolling from "@/components/SmoothScrolling";
 import GrainOverlay from "@/components/GrainOverlay";
 import GlobalTransition from "@/components/GlobalTransition";
+import { SEO, SITE } from "@/content/site";
 import {
   Cormorant_Garamond,
   Syne,
@@ -46,11 +47,11 @@ const inter = Inter({
 export const metadata = {
   metadataBase: new URL('https://exzlr.com'),
   title: {
-    default: 'EXZLR',
+    default: SEO.title,
     template: '%s | EXZLR',
   },
-  description: 'EXZLR builds workflow automation, custom web apps, and AI-assisted systems for founders and operators. Working globally.',
-  keywords: ['workflow automation', 'custom software', 'web apps', 'business automation', 'CRM', 'AI automation', 'freelance developer'],
+  description: SEO.description,
+  keywords: SEO.keywords,
   authors: [{ name: 'Ojas', url: 'https://exzlr.com' }],
   creator: 'Ojas / EXZLR',
   publisher: 'EXZLR',
@@ -64,16 +65,16 @@ export const metadata = {
     locale: 'en_US',
     url: 'https://exzlr.com',
     siteName: 'EXZLR',
-    title: 'EXZLR \u2014 Automation & Custom Software for Growing Businesses',
-    description: 'EXZLR builds workflow automation, custom web apps, and AI-assisted systems for founders and operators. Working globally.',
+    title: SEO.ogTitle,
+    description: SEO.ogDescription,
     images: [{ url: '/exzlr-og.png', width: 1200, height: 630, alt: 'EXZLR' }],
   },
   twitter: {
     card: 'summary_large_image',
     site: '@exzlr',
     creator: '@exzlr',
-    title: 'EXZLR \u2014 Automation & Custom Software for Growing Businesses',
-    description: 'EXZLR builds workflow automation, custom web apps, and AI-assisted systems for founders and operators.',
+    title: SEO.ogTitle,
+    description: SEO.ogDescription,
     images: ['/exzlr-og.png'],
   },
   alternates: {
@@ -83,7 +84,7 @@ export const metadata = {
 
 // themeColor must live in viewport export in Next.js 15+
 export const viewport = {
-  themeColor: '#0b0a09',
+  themeColor: '#030405',
   width: 'device-width',
   initialScale: 1,
 };
@@ -96,7 +97,7 @@ const jsonLd = {
       '@id': 'https://exzlr.com/#ojas',
       name: 'Ojas',
       url: 'https://exzlr.com',
-      jobTitle: 'Automation & Software Developer',
+      jobTitle: SEO.jobTitle,
       worksFor: { '@id': 'https://exzlr.com/#organization' },
       sameAs: ['https://exzlr.com'],
     },
@@ -108,11 +109,11 @@ const jsonLd = {
       logo: 'https://exzlr.com/exzlr-logo.png',
       foundingDate: '2023',
       founder: { '@id': 'https://exzlr.com/#ojas' },
-      areaServed: 'Worldwide',
-      description: 'EXZLR builds workflow automation, custom web apps, and AI-assisted systems for founders and operators.',
+      areaServed: 'India',
+      description: SEO.orgDescription,
       contactPoint: {
         '@type': 'ContactPoint',
-        email: 'admin@exzlr.com',
+        email: SITE.email,
         contactType: 'customer support',
       },
     },

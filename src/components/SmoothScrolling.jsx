@@ -77,8 +77,8 @@ export default function SmoothScrolling({ children }) {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const l = new Lenis({
-      lerp: prefersReduced ? 1 : 0.088, /* responsive air-suspension damping: zero mud, soft feathered settle */
-      wheelMultiplier: 1.05,            /* crisp pickup without heavy wheel drag */
+      lerp: prefersReduced ? 1 : 0.125, /* crisp, zero-lag air-suspension response across 60Hz & 120Hz laptops */
+      wheelMultiplier: 1.0,
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: !prefersReduced,

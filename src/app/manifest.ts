@@ -5,8 +5,8 @@ export default function manifest() {
     description: 'Automation & custom software for growing businesses.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#0b0a09',
-    theme_color: '#0b0a09',
+    background_color: '#030405',
+    theme_color: '#030405',
     orientation: 'portrait-primary',
     icons: [
       {

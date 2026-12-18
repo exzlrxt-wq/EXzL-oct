@@ -4,16 +4,15 @@ import { useRef, useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform, useSpring, useReducedMotion } from "framer-motion";
 import RevealClip from "./RevealClip";
+import { PROCESS } from "@/content/site";
 import styles from "./ProcessTimeline.module.css";
 
 /** @type {{ num: string, label: string, desc: string }[]} */
-const STEPS = [
-  { num: "01", label: "Audit",        desc: "Map every gap between your current operations and what they need to become. We diagnose before we prescribe." },
-  { num: "02", label: "Architecture", desc: "Design the operational blueprint — roles, workflow logic, data flows, and integration touchpoints." },
-  { num: "03", label: "Configure",    desc: "Build your workforce and automation layer — calibrated to your pipeline, not a generic template." },
-  { num: "04", label: "Deploy",       desc: "Production-grade rollout with live monitoring, CRM sync, billing hooks, and zero tolerance for downtime." },
-  { num: "05", label: "Compound",     desc: "Your OS learns, adapts, and compounds returns over time. We don\u2019t hand off — we stay in the loop." },
-];
+const STEPS = PROCESS.steps.map((s) => ({
+  num: s.num,
+  label: s.title,
+  desc: s.body,
+}));
 
 function Step({ step, index, total, scrollYProgress, isMobile }) {
   const reduced = useReducedMotion();
@@ -103,7 +102,7 @@ export default function ProcessTimeline() {
   return (
     <section ref={ref} id="process" className={styles.section} style={{ position: "relative" }}>
       
-      <div className={`stencil ${styles.stencil}`}>PIPELINE</div>
+      <div className={`stencil ${styles.stencil}`}>PROCESS</div>
 
       {/* Entire inner content block sweeps in from the right — disabled on mobile */}
       <motion.div style={reduced || isMobile ? { x: 0 } : { x: entranceX }}>
@@ -115,9 +114,9 @@ export default function ProcessTimeline() {
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
         >
           <div>
-            <span className="section-label">Deployment Pipeline</span>
+            <span className="section-label">{PROCESS.label}</span>
             <RevealClip>
-              <h2 className={styles.title}>The <em>Pipeline.</em></h2>
+              <h2 className={styles.title}>The <em>Process.</em></h2>
             </RevealClip>
           </div>
         </motion.div>

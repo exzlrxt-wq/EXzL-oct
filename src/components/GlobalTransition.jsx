@@ -87,7 +87,7 @@ export default function GlobalTransition() {
           style={{
             position: "fixed",
             inset: 0,
-            backgroundColor: "var(--bg, #0b0a09)",
+            backgroundColor: "var(--bg, #030405)",
             zIndex: 999999,
             pointerEvents: "all",
           }}

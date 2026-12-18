@@ -49,12 +49,24 @@
   background: rgba(255,255,255,0.015);
 }
 
+.card:nth-child(1) {
+  border-top: 1.5px solid rgba(0, 200, 150, 0.55);
+}
+
+.card:nth-child(2) {
+  border-top: 1.5px solid rgba(157, 123, 255, 0.55);
+}
+
+.card:nth-child(3) {
+  border-top: 1.5px solid rgba(229, 169, 60, 0.55);
+}
+
 .mark {
   font-family: var(--serif);
   font-size: 64px;
   line-height: 0.5;
   color: var(--acid);
-  opacity: 0.3;
+  opacity: 0.72;
   display: block;
   margin-bottom: 8px;
 }
@@ -63,7 +75,7 @@
   font-family: var(--sans);
   font-size: 15px;
   line-height: 1.75;
-  color: rgba(232, 227, 216, 0.75);
+  color: rgba(242, 239, 233, 0.82);
   flex: 1;
   font-weight: 400;
   letter-spacing: 0.01em;

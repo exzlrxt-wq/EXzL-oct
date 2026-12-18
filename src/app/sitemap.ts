@@ -12,19 +12,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${base}/brochure`,
+      url: `${base}/coming-soon`,
       lastModified: now,
       changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${base}/services`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.8,
+      priority: 0.7,
     },
     {
       url: `${base}/privacy`,
+      lastModified: now,
+      changeFrequency: 'yearly',
+      priority: 0.2,
+    },
+    {
+      url: `${base}/thank-you`,
       lastModified: now,
       changeFrequency: 'yearly',
       priority: 0.2,

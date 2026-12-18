@@ -3,13 +3,13 @@
 import styles from "./Consulting.module.css";
 
 const STEPS = [
-  { label: "Automate operations", desc: "I map your workflow from lead to payment, find where time and money leaks, and build automated systems that fix it permanently. Not a template — built for how your business actually runs.", proof: "Example: Replaced a 3-person data entry team with an n8n webhook pipeline." },
-  { label: "Custom software", desc: "Internal dashboards, client portals, CRMs, booking systems — built to your exact requirements. Not a generic SaaS you half-fit into and pay for forever. I've shipped 12+ production apps solo.", proof: "Example: Built EXZLR from scratch — infrastructure, frontend, and backend." },
-  { label: "Digital infrastructure", desc: "Domain, DNS, VPS, n8n self-hosted workflow engine, SSL, email, databases — the full stack. You own your tools. No per-seat SaaS fees. No dependency on platforms that can change pricing on you.", proof: "Example: Setup Hetzner VPS with Dockerized Supabase & n8n." },
-  { label: "Content on autopilot", desc: "One piece of content in, a week of posts out. AI-assisted pipelines that repurpose, schedule, and publish consistently — without daily effort from your team.", proof: "Example: Connected YouTube RSS to OpenAI to auto-draft LinkedIn threads." },
-  { label: "Business diagnostics & audits", desc: "A structured operational audit — not a sales pitch. We map your entire process from lead to delivery, quantify what each bottleneck costs you monthly, and hand you a written report whether or not you engage us further.", proof: "Standalone deliverable — the diagnostic itself has value independent of implementation." },
-  { label: "Sales & outreach systems", desc: "Lead scoring, CRM pipelines, automated follow-up sequences, and referral/commission tracking — the infrastructure behind consistent client acquisition, not just a one-off campaign.", proof: "Example: Built a full lead-to-close pipeline with automated scoring and multi-touch follow-up." },
-  { label: "Compliance & operations automation", desc: "GST deadline tracking, HR leave/attendance systems, inventory alerts, Tally integration — the unglamorous operational plumbing that prevents costly mistakes.", proof: "Example: Automated GST filing reminders and Tally voucher entry on payment receipt." },
+  { label: "Reflection (the brain)", desc: "Talks with you through text, photos, and files (voice is planned). It remembers your business rules and past yes/no decisions, asks 3–4 questions about your day, and suggests three options.", proof: "Nothing goes live without your yes or no approval." },
+  { label: "Your own server setup", desc: "You buy the server, APIs, and tools directly in your own name — one server per client. We set up the workflow engine, database, and Radar interface on your infrastructure.", proof: "You own the server, the accounts, and all of your business data." },
+  { label: "Social Media Engine", desc: "Prepares content ideas and social post drafts matching your brand rules, queued for review on the Radar. Publishing connectors are added only when built and approved.", proof: "Planned module — drafts wait for your approval before publishing." },
+  { label: "Leads, Client Relations & Sales", desc: "Captures enquiries, organizes follow-up queues, and tracks quotes and CRM stages in one place so routine outreach is ready for a quick yes or no.", proof: "Planned module — labelled planned on the Radar until connected." },
+  { label: "Free business audit", desc: "Every engagement starts with a free audit of your daily workflow. We look at what eats your time, walk through a Radar demo, and share open pricing before you commit.", proof: "Free standalone conversation — open pricing, nothing hidden." },
+  { label: "Support, Finance, Ops & HR", desc: "First-reply support drafts, payment reminders, weekly summaries, and onboarding checklists built as modular skills inside your Engines.", proof: "Planned modules — switched on one at a time as needed." },
+  { label: "Monthly skills & Elixir synopsis", desc: "Every Sunday, Elixir reports what ran and your open-book AI and server run cost. Every month, the system suggests one new automation — say yes, and we build and plug it in.", proof: "The system is the car; Elixir is the fuel." },
 ];
 
 export default function ConsultingCapabilities() {
@@ -19,19 +19,19 @@ export default function ConsultingCapabilities() {
         <div className={styles.rowLeftFixed}>
           <div className={styles.rowLabel}>What I do for you</div>
           <div className={styles.pillsContainer}>
-            <span className={styles.pill}>Founder Associate</span>
-            <span className={styles.pill}>Workflow Automation</span>
-            <span className={styles.pill}>Custom Software</span>
-            <span className={styles.pill}>AI Systems</span>
-            <span className={styles.pill}>n8n · Supabase · React</span>
-            <span className={styles.pill}>Content Strategy</span>
-            <span className={styles.pill}>Sound Engineering</span>
-            <span className={styles.pill}>Operations Lead</span>
-            <span className={styles.pill}>Business Diagnostics</span>
-            <span className={styles.pill}>Systems Consulting</span>
-            <span className={styles.pill}>Sales Process Design</span>
-            <span className={styles.pill}>Client Onboarding Systems</span>
-            <span className={styles.pill}>Compliance Automation</span>
+            <span className={styles.pill}>Reflection Layer</span>
+            <span className={styles.pill}>Radar Interface</span>
+            <span className={styles.pill}>Own Server</span>
+            <span className={styles.pill}>Social Media</span>
+            <span className={styles.pill}>Leads &amp; Clients</span>
+            <span className={styles.pill}>Sales &amp; CRM</span>
+            <span className={styles.pill}>Support Desk</span>
+            <span className={styles.pill}>Finance &amp; Ops</span>
+            <span className={styles.pill}>HR &amp; Admin</span>
+            <span className={styles.pill}>Modular Automations</span>
+            <span className={styles.pill}>Free Business Audit</span>
+            <span className={styles.pill}>Weekly Elixir Synopsis</span>
+            <span className={styles.pill}>Yes / No Approvals</span>
           </div>
         </div>
         <div>
