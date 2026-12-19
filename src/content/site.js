@@ -63,7 +63,7 @@ export const RADAR_CINEMA = {
       accent: "#00C896",
       kicker: "01 · PULSE — LIVE OPERATIONS",
       title: "Your business. One living graph.",
-      body: "Every department and automation skill mapped in real time on a dedicated server in your own name. Five engines, eleven skills, one living graph you can read at a glance.",
+      body: "Every department and automation skill mapped in real time on a dedicated server in your own name. Six engines, sixteen skills, one living graph you can read at a glance.",
       meta: "Dedicated single-tenant Radar",
     },
     {
@@ -73,7 +73,7 @@ export const RADAR_CINEMA = {
       kicker: "02 · REFLECTION — CONSCIOUS CORE",
       title: "It speaks first. It remembers every call.",
       body: "Tell it about your day. Reflection recalls your business rules and past decisions, asks one sharp question at a time, and prepares three concise options.",
-      dockStatus: "PULSE · 2 LIVE",
+      dockStatus: "PULSE · 1 AWAITING YES / NO",
       dockPrompt: "All signals nominal. Where do we direct the engine?",
       dockPills: [
         "Shape today’s narrative",
@@ -120,7 +120,7 @@ export const LAYERS = {
       title: "Engines",
       role: "The systems doing the work",
       body:
-        "Social media, leads and client relations, sales and CRM, support desk, finance and ops, HR and admin. You switch on the ones your business needs.",
+        "Content & Ads, Outbound Hunter, Inbound & Revival, Money & Retention, Market Watch, and Owner Brief. You switch on the ones your business needs.",
     },
     {
       code: "03",
@@ -175,12 +175,14 @@ export const ABOUT = {
   ],
   chips: [
     "Reflection",
-    "Social Media",
-    "Leads & Clients",
-    "Sales & CRM",
-    "Support Desk",
-    "Finance & Ops",
-    "HR & Admin",
+    "Content & Ads",
+    "Outbound Hunter",
+    "60s Ad & DM Closer",
+    "Dead-Lead Revival",
+    "Ad Waste Watchdog",
+    "Review & Referral",
+    "Safety Switch",
+    "Elixir Synopsis",
   ],
 };
 

@@ -1,195 +1,414 @@
 "use client";
 
 /**
- * Radar Scroll Cinema — Zero-Lag Hardware-Composited Optical Video Choreography.
- * - Zero `filter: blur()` on video layers, zero `mix-blend-mode`, zero `backdrop-filter` over live video.
- * - Direct Lenis-synced scroll progress (no double-spring rubber-banding).
- * - Resets `clip-path` to `none` outside transition windows so browsers promote the active
- *   `<video>` directly to a zero-copy hardware video overlay plane.
- * - Decodes only the active video (plus incoming neighbor strictly during transition bands).
+ * Radar Scroll Cinema — Real Live EXZLR Radar Engine (Zero Video Compression).
+ * Runs the exact WebGL2 ConsciousFieldEngine + GraphRenderer (/node-icon.webp 14KB)
+ * + WebGL2 LivingOrbSlot from apps/web directly inside the landing page, driven by
+ * Lenis-synced scroll progress across all 4 acts using the live 6-engine, 16-skill tree.
  */
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   motion,
   useInView,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
-  useTransform,
 } from "framer-motion";
 import { RADAR_CINEMA } from "@/content/site";
+import {
+  ROOT_ID,
+  TREE,
+  buildConstellationLayout,
+} from "./radar-engine/data";
+import { ConsciousFieldEngine } from "./radar-engine/ConsciousFieldEngine";
+import { GraphRenderer } from "./radar-engine/GraphRenderer";
+import { LivingOrbSlot } from "./radar-engine/LivingOrbSlot";
 import styles from "./RadarScrollCinema.module.css";
 
-const CHAPTER_STOP_FRACTIONS = [0.1, 0.38, 0.64, 0.9];
+const CHAPTER_STOP_FRACTIONS = [0.08, 0.37, 0.64, 0.91];
+
+const ACT_SPECS = [
+  {
+    layout: "A",
+    accent: "#00C896",
+    orbMood: "awaiting_approval",
+    coreAwake: false,
+    listening: false,
+    hasPending: true,
+    selectedId: null,
+    focused: null,
+    dimAlpha: 1,
+    centerStage: false,
+  },
+  {
+    layout: "A",
+    accent: "#00C896",
+    orbMood: "greeting",
+    coreAwake: true,
+    listening: true,
+    hasPending: true,
+    selectedId: null,
+    focused: new Set(["brand", "mod:content", "content.draft", "content.approval"]),
+    dimAlpha: 0.1,
+    centerStage: true,
+  },
+  {
+    layout: "B",
+    accent: "#9D7BFF",
+    orbMood: "learning",
+    coreAwake: false,
+    listening: false,
+    hasPending: true,
+    selectedId: "content.check",
+    focused: new Set([
+      "brand",
+      "mod:content",
+      "content.draft",
+      "content.check",
+      "content.approval",
+      "content.publish",
+      "content.ads_watchdog",
+    ]),
+    dimAlpha: 0.1,
+    centerStage: false,
+  },
+  {
+    layout: "C",
+    accent: "#E5A93C",
+    orbMood: "idle",
+    coreAwake: false,
+    listening: false,
+    hasPending: true,
+    selectedId: "owner.weekly",
+    focused: new Set([
+      "brand",
+      "mod:owner",
+      "owner.pill",
+      "owner.weekly",
+      "mod:money",
+      "money.bill",
+      "money.retain",
+    ]),
+    dimAlpha: 0.12,
+    centerStage: false,
+  },
+];
+
+// Precompute A/B/C layouts once at module scope (zero per-frame allocations)
+const LAYOUTS = {
+  A: buildConstellationLayout("A"),
+  B: buildConstellationLayout("B"),
+  C: buildConstellationLayout("C"),
+};
 
 function resolveChapterIndex(v) {
   if (v < 0.25) return 0;
   if (v < 0.51) return 1;
-  if (v < 0.75) return 2;
+  if (v < 0.76) return 2;
   return 3;
 }
 
-function resolvePlayMask(v) {
-  // Bitmask of which of the 4 videos should actively play right now (1 at rest, 2 only mid-transition)
-  let mask = 0;
-  if (v < 0.31) mask |= 1 << 0;
-  if (v >= 0.19 && v < 0.57) mask |= 1 << 1;
-  if (v >= 0.46 && v < 0.81) mask |= 1 << 2;
-  if (v >= 0.7) mask |= 1 << 3;
-  return mask || 1;
-}
+function fitCamera(layoutObj, targetIds, w, h, centerStage) {
+  const isMobile = w < 768;
+  const pts =
+    targetIds && targetIds.size > 0
+      ? layoutObj.nodes.filter((n) => targetIds.has(n.id))
+      : layoutObj.nodes;
+  const list = pts.length > 0 ? pts : layoutObj.nodes;
 
-function CinemaVideo({ src, poster, alt, className, inView, shouldPlay, priority = false }) {
-  const videoRef = useRef(null);
-  const prevSrcRef = useRef(src);
-  const activePlayRef = useRef({ inView, shouldPlay });
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let minY = Infinity;
+  let maxY = -Infinity;
+  for (const p of list) {
+    if (p.x < minX) minX = p.x;
+    if (p.x > maxX) maxX = p.x;
+    if (p.y < minY) minY = p.y;
+    if (p.y > maxY) maxY = p.y;
+  }
 
-  useEffect(() => {
-    activePlayRef.current = { inView, shouldPlay };
-    const vid = videoRef.current;
-    if (!vid) return;
-    if (inView && shouldPlay) {
-      if (vid.paused) vid.play().catch(() => {});
-    } else if (!vid.paused) {
-      vid.pause();
-    }
-  }, [inView, shouldPlay]);
+  const padX = isMobile ? 76 : 92;
+  const padY = isMobile ? 64 : 74;
+  minX -= padX;
+  maxX += padX;
+  minY -= padY;
+  maxY += padY;
 
-  useEffect(() => {
-    if (prevSrcRef.current === src) return;
-    prevSrcRef.current = src;
-    const vid = videoRef.current;
-    if (!vid) return;
-    vid.load();
-    if (activePlayRef.current.inView && activePlayRef.current.shouldPlay) {
-      vid.play().catch(() => {});
-    }
-  }, [src]);
+  const spanW = Math.max(220, maxX - minX);
+  const spanH = Math.max(220, maxY - minY);
 
-  return (
-    <video
-      ref={videoRef}
-      src={src}
-      poster={poster}
-      className={className}
-      muted
-      loop
-      playsInline
-      autoPlay={shouldPlay}
-      preload={priority ? "auto" : "metadata"}
-      disablePictureInPicture
-      aria-label={alt}
-    />
-  );
+  const leftSafe = isMobile ? 16 : centerStage ? 56 : Math.min(350, w * 0.28);
+  const rightSafe = isMobile ? 16 : 48;
+  const topSafe = isMobile ? 104 : 96;
+  const bottomSafe = isMobile ? (centerStage ? 275 : 250) : centerStage ? 265 : 156;
+
+  const availW = Math.max(220, w - leftSafe - rightSafe);
+  const availH = Math.max(200, h - topSafe - bottomSafe);
+  const maxScale = isMobile ? 0.92 : targetIds ? 1.18 : 0.98;
+  const scale = Math.min(maxScale, availW / spanW, availH / spanH);
+
+  const cx = (minX + maxX) / 2;
+  const cy = (minY + maxY) / 2;
+  const targetScreenX = leftSafe + availW / 2;
+  const targetScreenY = topSafe + availH / 2;
+
+  return {
+    tx: targetScreenX - cx * scale,
+    ty: targetScreenY - cy * scale,
+    scale,
+  };
 }
 
 export default function RadarScrollCinema() {
   const sectionRef = useRef(null);
+  const stageRef = useRef(null);
+  const bgCanvasRef = useRef(null);
+  const fgCanvasRef = useRef(null);
+
   const reduced = useReducedMotion();
   const inView = useInView(sectionRef, { margin: "200px 0px" });
   const [chapterIdx, setChapterIdx] = useState(0);
-  const [playMask, setPlayMask] = useState(1);
   const [isMobile, setIsMobile] = useState(false);
+
+  const chapterIdxRef = useRef(0);
+  const inViewRef = useRef(inView);
+  const pointerRef = useRef({ nx: 0.5, ny: 0.5, px: -1000, py: -1000, active: false });
+
+  useEffect(() => {
+    inViewRef.current = inView;
+  }, [inView]);
 
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
-    const mqMobile = window.matchMedia("(max-width: 767px)");
-    const sync = () => setIsMobile(mqMobile.matches);
+    const mq = window.matchMedia("(max-width: 767px)");
+    const sync = () => setIsMobile(mq.matches);
     sync();
-    mqMobile.addEventListener("change", sync);
-    return () => mqMobile.removeEventListener("change", sync);
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
   }, []);
 
-  // Act-0: Hero -> Radar clean aperture scale-in (2D GPU transform + border-radius only)
-  const { scrollYProgress: entry } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "start start"],
-  });
-
-  const apertureScale = useTransform(entry, [0, 0.92, 1], [0.92, 1, 1]);
-  const apertureRadius = useTransform(entry, [0, 0.92, 1], [24, 0, 0]);
-  const apertureBorder = useTransform(
-    entry,
-    [0, 0.5, 0.94, 1],
-    [
-      "rgba(0, 200, 150, 0.28)",
-      "rgba(0, 200, 150, 0.24)",
-      "rgba(0, 200, 150, 0)",
-      "rgba(0, 200, 150, 0)",
-    ]
-  );
-
-  // Main sticky 4-act progress (Lenis already smooths scroll — zero double-spring lag)
   const { scrollYProgress: progress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end end"],
   });
 
   useMotionValueEvent(progress, "change", (v) => {
-    const nextChapter = resolveChapterIndex(v);
-    const nextMask = resolvePlayMask(v);
-    setChapterIdx((prev) => (prev === nextChapter ? prev : nextChapter));
-    setPlayMask((prev) => (prev === nextMask ? prev : nextMask));
+    const next = resolveChapterIndex(v);
+    if (next !== chapterIdxRef.current) {
+      chapterIdxRef.current = next;
+      setChapterIdx(next);
+    }
   });
 
-  // ── Layer 1: PULSE (01-radar.mp4) · Push-in & dive past camera ──
-  const l1Opacity = useTransform(progress, [0, 0.22, 0.3], [1, 1, 0]);
-  const l1Scale = useTransform(progress, [0, 0.22, 0.3], [1.02, 1.09, 1.18]);
-  const l1Y = useTransform(progress, [0, 0.22, 0.3], ["0.5%", "-1%", "-2.5%"]);
+  const handlePointerMove = useCallback((e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const px = e.clientX - rect.left;
+    const py = e.clientY - rect.top;
+    pointerRef.current = {
+      nx: px / rect.width,
+      ny: py / rect.height,
+      px,
+      py,
+      active: true,
+    };
+  }, []);
 
-  // ── Layer 2: REFLECTION · Bottom-up radial iris + emerald shockwave (clip-path drops to "none" once open) ──
-  const l2Opacity = useTransform(progress, [0.2, 0.215, 0.48, 0.56], [0, 1, 1, 0]);
-  const l2Scale = useTransform(progress, [0.21, 0.31, 0.48, 0.56], [1.06, 1, 1.03, 0.96]);
-  const l2ClipPath = useTransform(progress, (v) => {
-    if (v <= 0.205) return "circle(0% at 50% 88%)";
-    if (v >= 0.31) return "none";
-    const r = ((v - 0.205) / 0.105) * 140;
-    return `circle(${r.toFixed(1)}% at 50% 88%)`;
-  });
+  const handlePointerLeave = useCallback(() => {
+    pointerRef.current.active = false;
+  }, []);
 
-  const emeraldBloomOpacity = useTransform(progress, [0.21, 0.22, 0.27, 0.33, 0.34], [0, 0.18, 0.6, 0, 0]);
-  const emeraldBloomScale = useTransform(progress, [0.22, 0.27, 0.33], [0.55, 1.15, 1.45]);
+  // Main real-time WebGL2 + Optical Silk Canvas Loop
+  useEffect(() => {
+    if (reduced) return;
+    const stage = stageRef.current;
+    const bgCanvas = bgCanvasRef.current;
+    const fgCanvas = fgCanvasRef.current;
+    if (!stage || !bgCanvas || !fgCanvas) return;
 
-  // ── Layer 3: MEMORY · Horizontal violet shutter + scanning laser curtain (clip-path drops to "none" once open) ──
-  const l3Opacity = useTransform(progress, [0.47, 0.485, 0.73, 0.8], [0, 1, 1, 0]);
-  const l3Scale = useTransform(progress, [0.48, 0.57, 0.73, 0.8], [1.01, 1.03, 1.11, 0.96]);
-  const l3X = useTransform(progress, [0.48, 0.57, 0.73, 0.8], ["0%", "0%", "2%", "2.5%"]);
-  const l3Y = useTransform(progress, [0.48, 0.57, 0.73, 0.8], ["0%", "0%", "2.2%", "2.2%"]);
-  const l3ClipPath = useTransform(progress, (v) => {
-    if (v <= 0.48) return "inset(0% 100% 0% 0%)";
-    if (v >= 0.57) return "none";
-    const right = (1 - (v - 0.48) / 0.09) * 100;
-    return `inset(0% ${right.toFixed(1)}% 0% 0%)`;
-  });
+    const field = new ConsciousFieldEngine(bgCanvas);
+    const renderer = new GraphRenderer(fgCanvas);
+    const baseLayout = LAYOUTS.A;
 
-  const violetCurtainX = useTransform(progress, [0.48, 0.57], ["0%", "100%"], { clamp: true });
-  const violetCurtainOpacity = useTransform(progress, [0.47, 0.48, 0.53, 0.575, 0.585], [0, 0.6, 0.9, 0, 0]);
+    renderer.setEdges(
+      baseLayout.edges.map((e) => ({
+        id: e.id,
+        from: e.from,
+        to: e.to,
+        idx: e.idx,
+        preview: e.preview,
+        opacity: 1,
+      }))
+    );
 
-  // ── Layer 4: ELIXIR · Central expanding optical iris + amber flare (clip-path drops to "none" once open) ──
-  const l4Opacity = useTransform(progress, [0.71, 0.725, 1], [0, 1, 1]);
-  const l4Scale = useTransform(progress, [0.72, 0.82, 1], [1.02, 1.03, 1.1]);
-  const l4Y = useTransform(progress, [0.72, 0.82, 1], ["0.8%", "0.8%", "-2%"]);
-  const l4ClipPath = useTransform(progress, (v) => {
-    if (v <= 0.72) return "circle(0% at 50% 50%)";
-    if (v >= 0.82) return "none";
-    const r = ((v - 0.72) / 0.1) * 140;
-    return `circle(${r.toFixed(1)}% at 50% 50%)`;
-  });
+    const liveNodes = new Map();
+    for (const n of baseLayout.nodes) {
+      liveNodes.set(n.id, {
+        id: n.id,
+        x: n.x,
+        y: n.y,
+        kind: n.kind,
+        opacity: 1,
+        visible: true,
+        focusVal: 1,
+        preview: n.preview,
+      });
+    }
 
-  const amberFlareOpacity = useTransform(progress, [0.71, 0.72, 0.77, 0.83, 0.84], [0, 0.18, 0.52, 0, 0]);
-  const amberFlareScale = useTransform(progress, [0.72, 0.77, 0.83], [0.55, 1.1, 1.45]);
+    let width = stage.clientWidth || 1280;
+    let height = stage.clientHeight || 720;
+    const resizeAll = () => {
+      width = Math.max(1, stage.clientWidth || window.innerWidth);
+      height = Math.max(1, stage.clientHeight || window.innerHeight);
+      field.resize(width, height);
+      renderer.resize(width, height);
+    };
+    resizeAll();
+
+    const ro = new ResizeObserver(resizeAll);
+    ro.observe(stage);
+
+    const initCam = fitCamera(baseLayout, null, width, height, false);
+    const cam = { tx: initCam.tx, ty: initCam.ty, scale: initCam.scale };
+
+    const EMPTY_STATES = {};
+    const EMPTY_FOCUS = new Set();
+    let hoveredId = null;
+    let pulsePhase = 0;
+    let lastTs = performance.now();
+    let rafId = 0;
+
+    const frame = (now) => {
+      rafId = requestAnimationFrame(frame);
+      if (!inViewRef.current || (typeof document !== "undefined" && document.hidden)) {
+        lastTs = now;
+        return;
+      }
+
+      const dt = Math.min((now - lastTs) / 1000, 0.06);
+      lastTs = now;
+      pulsePhase = (pulsePhase + dt * 1.15) % 628.318;
+
+      const idx = chapterIdxRef.current;
+      const spec = ACT_SPECS[idx] || ACT_SPECS[0];
+      const targetLayout = LAYOUTS[spec.layout];
+      const coreBottomOffset = width < 768 ? 60 : 72;
+
+      renderer.setGraphConfig(TREE, spec.accent);
+
+      const camTarget = fitCamera(
+        targetLayout,
+        spec.focused,
+        width,
+        height,
+        spec.centerStage
+      );
+
+      const kPos = 1 - Math.exp(-dt * 5.2);
+      const kCam = 1 - Math.exp(-dt * 4.8);
+      const kFocus = 1 - Math.exp(-dt * 6.0);
+
+      cam.tx += (camTarget.tx - cam.tx) * kCam;
+      cam.ty += (camTarget.ty - cam.ty) * kCam;
+      cam.scale += (camTarget.scale - cam.scale) * kCam;
+
+      // Hit-test pointer for subtle hover feedback without React re-renders
+      hoveredId = null;
+      const ptr = pointerRef.current;
+      if (ptr.active && width >= 768) {
+        const wx = (ptr.px - cam.tx) / cam.scale;
+        const wy = (ptr.py - cam.ty) / cam.scale;
+        let bestDist = 42;
+        liveNodes.forEach((ln) => {
+          const d = Math.hypot(ln.x - wx, ln.y - wy);
+          if (d < bestDist) {
+            bestDist = d;
+            hoveredId = ln.id;
+          }
+        });
+      }
+
+      liveNodes.forEach((ln, id) => {
+        const tgt = targetLayout.map.get(id);
+        if (!tgt) return;
+        ln.x += (tgt.x - ln.x) * kPos;
+        ln.y += (tgt.y - ln.y) * kPos;
+
+        const targetFocus =
+          spec.focused && spec.focused.size > 0
+            ? spec.focused.has(id)
+              ? 1
+              : spec.dimAlpha
+            : 1;
+        ln.focusVal += (targetFocus - ln.focusVal) * kFocus;
+      });
+
+      field.drawFrame({
+        width,
+        height,
+        dtSeconds: dt,
+        calm: false,
+        rootId: ROOT_ID,
+        tree: TREE,
+        nodeMap: liveNodes,
+        camera: cam,
+        selectedId: spec.selectedId,
+        hoveredId,
+        focusedIds: spec.focused || EMPTY_FOCUS,
+        cursorNormX: ptr.nx,
+        cursorNormY: ptr.ny,
+        cursorActive: ptr.active,
+        accentHex: spec.accent,
+        coreAwake: spec.coreAwake,
+        hasPending: spec.hasPending,
+        listening: spec.listening,
+        coreBottomOffset,
+      });
+
+      renderer.drawFrame(
+        liveNodes,
+        cam,
+        spec.selectedId,
+        hoveredId,
+        EMPTY_STATES,
+        pulsePhase,
+        spec.focused || undefined,
+        {
+          awake: spec.coreAwake,
+          hasPending: spec.hasPending,
+          pendingNodeId: "content.approval",
+          rootId: ROOT_ID,
+          calm: false,
+          listening: spec.listening,
+          lens: spec.layout,
+          coreBottomOffset,
+        },
+        field.isSupported()
+      );
+    };
+
+    rafId = requestAnimationFrame(frame);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      ro.disconnect();
+      field.destroy();
+      renderer.destroy();
+    };
+  }, [reduced]);
 
   const jumpToChapter = (idx) => {
     const el = sectionRef.current;
     if (!el) return;
     const top = el.getBoundingClientRect().top + window.scrollY;
     const travel = Math.max(0, el.offsetHeight - window.innerHeight);
-    const targetFrac = CHAPTER_STOP_FRACTIONS[idx] ?? 0.1;
+    const targetFrac = CHAPTER_STOP_FRACTIONS[idx] ?? 0.08;
     window.scrollTo({ top: top + travel * targetFrac, behavior: "smooth" });
   };
 
   const chapter = RADAR_CINEMA.chapters[chapterIdx];
+  const actSpec = ACT_SPECS[chapterIdx] || ACT_SPECS[0];
   const isReflection = chapter.id === "reflection";
 
   if (reduced) {
@@ -228,201 +447,56 @@ export default function RadarScrollCinema() {
     >
       <span id="work" className={styles.anchorAlias} aria-hidden="true" />
 
-      <div className={styles.stickyStage}>
-        <motion.div
-          className={styles.cinemaAperture}
-          style={{
-            scale: apertureScale,
-            borderRadius: apertureRadius,
-            borderColor: apertureBorder,
-          }}
-        >
-          {/* Act 01: PULSE */}
-          <motion.div
-            className={styles.layer}
-            style={{
-              zIndex: 1,
-              opacity: l1Opacity,
-              scale: l1Scale,
-              y: l1Y,
-            }}
-          >
-            <CinemaVideo
-              src="/system/01-radar.mp4?v=2"
-              poster="/system/01-radar.jpg?v=2"
-              alt="EXZLR Radar Pulse lens showing connected business engines"
-              className={styles.shotImg}
-              inView={inView}
-              shouldPlay={Boolean(playMask & (1 << 0))}
-              priority
-            />
-          </motion.div>
+      <div
+        ref={stageRef}
+        className={styles.stickyStage}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+      >
+        {/* True WebGL2 Deep Starfield & Optical Caustic Conscious Field */}
+        <canvas ref={bgCanvasRef} className={styles.bgCanvas} aria-hidden="true" />
 
-          {/* Act 02: REFLECTION */}
-          <motion.div
-            className={styles.layer}
-            style={{
-              zIndex: 2,
-              opacity: l2Opacity,
-              scale: l2Scale,
-              clipPath: l2ClipPath,
-            }}
-          >
-            <CinemaVideo
-              src={isMobile ? "/system/02-reflection-mobile.mp4?v=2" : "/system/02-reflection.mp4?v=2"}
-              poster={isMobile ? "/system/06-mobile.jpg?v=2" : "/system/02-reflection.jpg?v=2"}
-              alt="EXZLR Reflection conscious core awake over dimmed Radar graph"
-              className={`${styles.shotImg} ${styles.reflectionImg}`}
-              inView={inView}
-              shouldPlay={Boolean(playMask & (1 << 1))}
-            />
-          </motion.div>
+        {/* True Retina Crystal Constellation, Stardust Leaves & Silk Filaments */}
+        <canvas ref={fgCanvasRef} className={styles.fgCanvas} aria-hidden="true" />
 
-          {/* Act 03: MEMORY */}
-          <motion.div
-            className={styles.layer}
-            style={{
-              zIndex: 3,
-              opacity: l3Opacity,
-              scale: l3Scale,
-              x: l3X,
-              y: l3Y,
-              clipPath: l3ClipPath,
-            }}
-          >
-            <CinemaVideo
-              src="/system/03-memory.mp4?v=2"
-              poster="/system/03-memory.jpg?v=2"
-              alt="EXZLR Memory lens in violet highlighting dual-AI verification"
-              className={styles.shotImg}
-              inView={inView}
-              shouldPlay={Boolean(playMask & (1 << 2))}
-            />
-          </motion.div>
-
-          {/* Act 04: ELIXIR */}
-          <motion.div
-            className={styles.layer}
-            style={{
-              zIndex: 4,
-              opacity: l4Opacity,
-              scale: l4Scale,
-              y: l4Y,
-              clipPath: l4ClipPath,
-            }}
-          >
-            <CinemaVideo
-              src="/system/04-elixir.mp4?v=2"
-              poster="/system/04-elixir.jpg?v=2"
-              alt="EXZLR Elixir lens in amber showing open-book fuel and run cost"
-              className={styles.shotImg}
-              inView={inView}
-              shouldPlay={Boolean(playMask & (1 << 3))}
-            />
-          </motion.div>
-
-          {/* Pure GPU alpha-composited optical transition bursts (zero mix-blend-mode) */}
-          <motion.div
-            className={styles.emeraldBloom}
-            style={{ opacity: emeraldBloomOpacity, scale: emeraldBloomScale }}
-            aria-hidden="true"
-          />
-
-          <motion.div
-            className={styles.violetCurtainTrack}
-            style={{ x: violetCurtainX, opacity: violetCurtainOpacity }}
-            aria-hidden="true"
-          >
-            <div className={styles.violetCurtainBeam} />
-          </motion.div>
-
-          <motion.div
-            className={styles.amberFlare}
-            style={{ opacity: amberFlareOpacity, scale: amberFlareScale }}
-            aria-hidden="true"
-          />
-
-          {/* Surgical corner dissolve mask removing raw app toolbar & sign-in chrome */}
-          <div className={styles.cornerMaskOverlay} aria-hidden="true" />
-        </motion.div>
-
-        {/* Edge dissolves into Hero & adjacent sections */}
+        {/* Seamless #030405 -> #000000 -> #030405 dissolve edges */}
         <div className={styles.edgeTopFade} aria-hidden="true" />
         <div className={styles.edgeBottomFade} aria-hidden="true" />
 
-        {/* Single vertical right-edge chapter rail */}
-        <div className={styles.stepRailWrap} role="group" aria-label="Radar scroll chapters">
-          <div className={styles.stepRailLine} aria-hidden="true">
-            <motion.div
-              className={styles.stepRailFill}
-              style={{
-                scaleY: progress,
-                backgroundColor: chapter.accent,
-              }}
-            />
-          </div>
-          <div className={styles.stepPills}>
-            {RADAR_CINEMA.chapters.map((ch, idx) => {
-              const active = chapterIdx === idx;
-              return (
-                <button
-                  key={ch.id}
-                  type="button"
-                  aria-pressed={active}
-                  aria-label={`Chapter ${idx + 1}: ${ch.lens}`}
-                  onClick={() => jumpToChapter(idx)}
-                  className={`${styles.stepPill} ${active ? styles.stepPillActive : ""}`}
-                  style={
-                    active
-                      ? {
-                          borderColor: ch.accent,
-                          color: "#F2EFE9",
-                        }
-                      : undefined
-                  }
-                >
-                  0{idx + 1}
-                </button>
-              );
-            })}
-          </div>
+        {/* Subtle centered lens tabs below site Nav (zero overlap) */}
+        <div className={styles.lensBar} role="tablist" aria-label="Radar optical lenses">
+          {RADAR_CINEMA.lenses.map((lens) => {
+            const active = chapter.lens === lens.name;
+            return (
+              <button
+                key={lens.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => jumpToChapter(lens.chapters[0])}
+                className={`${styles.lensTab} ${active ? styles.lensTabActive : ""}`}
+                style={
+                  active
+                    ? { color: "#F2EFE9", borderBottomColor: lens.color }
+                    : { color: "rgba(242, 239, 233, 0.42)", borderBottomColor: "transparent" }
+                }
+              >
+                {lens.name}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Bottom-left Spatial Callout HUD (01, 03, 04) OR unobtrusive single-line pill on 02 Reflection */}
-        {isReflection ? (
-          <motion.div
-            key="reflection-kicker"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className={styles.reflectionKickerPill}
-          >
-            <span
-              className={styles.specDot}
-              style={{ backgroundColor: chapter.accent }}
-              aria-hidden="true"
-            />
-            <span>{chapter.kicker}</span>
-          </motion.div>
-        ) : (
+        {/* Borderless Floating Left Telemetry Text on Diffused Glass Veil (Acts 01, 03, 04) */}
+        {!isReflection && (
           <motion.div
             key={chapter.id}
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
-            className={styles.spatialCard}
+            transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+            className={styles.openProjection}
+            style={{ "--proj-accent": chapter.accent }}
           >
-            <span
-              className={`${styles.reticle} ${styles.reticleTL}`}
-              style={{ borderColor: chapter.accent }}
-              aria-hidden="true"
-            />
-            <span
-              className={`${styles.reticle} ${styles.reticleBR}`}
-              style={{ borderColor: chapter.accent }}
-              aria-hidden="true"
-            />
-
             <div className={styles.kickerRow}>
               <span
                 className={styles.specDot}
@@ -436,6 +510,59 @@ export default function RadarScrollCinema() {
             <span className={styles.chapterMeta}>{chapter.meta}</span>
           </motion.div>
         )}
+
+        {/* Borderless Conscious Reflection Wake UI (Act 02) */}
+        {isReflection && (
+          <motion.div
+            key="reflection-wake"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className={styles.reflectionDock}
+          >
+            <div className={styles.dockStatusRow}>
+              <span
+                className={styles.specDot}
+                style={{ backgroundColor: chapter.accent }}
+                aria-hidden="true"
+              />
+              <span>PULSE · 1 AWAITING YES / NO</span>
+            </div>
+            <h2 className={styles.dockPrompt}>{chapter.dockPrompt}</h2>
+            <div className={styles.dockPillsRow}>
+              {chapter.dockPills.map((pill, i) => (
+                <span
+                  key={pill}
+                  className={`${styles.dockPill} ${i === 0 ? styles.dockPillPrimary : ""}`}
+                >
+                  • {pill}
+                </span>
+              ))}
+            </div>
+            <div className={styles.dockInputLine}>Ask or tell Reflection anything…</div>
+          </motion.div>
+        )}
+
+        {/* Whisper label above dormant plasma orb */}
+        {!isReflection && (
+          <span
+            className={styles.orbWhisper}
+            style={{ color: chapter.accent }}
+            aria-hidden="true"
+          >
+            1 DECISION WAITING · SCROLL
+          </span>
+        )}
+
+        {/* Real WebGL2 3D Gyroid Hopf-Filament Conscious Energy Core */}
+        <div className={styles.orbAnchor} aria-hidden="true">
+          <LivingOrbSlot
+            mood={actSpec.orbMood}
+            sizePx={isMobile ? 92 : 112}
+            accent={chapter.accent}
+            paused={!inView}
+          />
+        </div>
       </div>
     </section>
   );
