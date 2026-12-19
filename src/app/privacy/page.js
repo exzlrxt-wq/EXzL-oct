@@ -10,7 +10,7 @@ export const metadata = {
   description: "Privacy Policy for EXZLR. How we handle your data when you contact us or use our services.",
 };
 
-const LAST_UPDATED = "June 24, 2026";
+const LAST_UPDATED = "December 19, 2026";
 
 export default function Privacy() {
   return (
@@ -67,15 +67,15 @@ export default function Privacy() {
           </section>
 
           <section className={privStyles.section}>
-            <h2>5. Cookies</h2>
+            <h2>5. Cookies &amp; Analytics</h2>
             <p>
-              This website (exzlr.com) does not use tracking cookies or advertising cookies. If analytics are enabled, we use privacy-first analytics (no cookies, no fingerprinting). Essential session cookies may be set by the browser for normal site operation.
+              This website (exzlr.com) loads Google Tag Manager (<code>GTM-KSRNCVV9</code>) to support site analytics and measurement. Depending on the tags enabled in that container, standard analytics cookies may be set by Google services to measure page views and traffic sources. We do not sell personal data or run third-party ad networks on this site. Essential browser storage may also be used for normal site operation.
             </p>
           </section>
 
           <section className={privStyles.section}>
             <h2>6. Third-party services</h2>
-            <p>This website uses Google Fonts for typography. Google may log font requests. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google&apos;s Privacy Policy</a>.</p>
+            <p>This website uses Google Fonts for typography and Google Tag Manager for site measurement. Google may process standard request and usage data under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google&apos;s Privacy Policy</a>.</p>
           </section>
 
           <section className={privStyles.section}>

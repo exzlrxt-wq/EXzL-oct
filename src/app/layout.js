@@ -1,5 +1,4 @@
 import "./globals.css";
-import Script from "next/script";
 import SmoothScrolling from "@/components/SmoothScrolling";
 import GrainOverlay from "@/components/GrainOverlay";
 import GlobalTransition from "@/components/GlobalTransition";
@@ -46,7 +45,7 @@ const inter = Inter({
 });
 
 const SITE_URL = SITE.domain; // https://www.exzlr.com (matches live 200 OK origin — zero redirect mismatch)
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "";
+const GTM_ID = "GTM-KSRNCVV9";
 const GSC_VERIFICATION = process.env.NEXT_PUBLIC_GSC_VERIFICATION || "";
 
 export const metadata = {
@@ -226,6 +225,13 @@ export default function RootLayout({ children }) {
       className={`${cormorant.variable} ${syne.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} ${inter.variable}`}
     >
       <head>
+        {/* Google Tag (GTM-KSRNCVV9) — single container across all pages */}
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`,
+          }}
+        />
         {/* JSON-LD Structured Data */}
         <script
           type="application/ld+json"
@@ -233,17 +239,6 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        {GA_ID ? (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-              strategy="afterInteractive"
-            />
-            <Script id="ga4-init" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${GA_ID}', { anonymize_ip: true });`}
-            </Script>
-          </>
-        ) : null}
         <GlobalTransition />
         <GrainOverlay />
         <div id="progress-bar" />
