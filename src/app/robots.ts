@@ -1,15 +1,20 @@
-import { MetadataRoute } from 'next';
+import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
-        userAgent: '*',
-        allow: '/',
-        disallow: ['/api/', '/_next/'],
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/api/", "/thank-you", "/brochure", "/services"],
+      },
+      {
+        userAgent: ["GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended"],
+        allow: "/",
+        disallow: ["/api/"],
       },
     ],
-    sitemap: 'https://exzlr.com/sitemap.xml',
-    host: 'https://exzlr.com',
+    sitemap: "https://www.exzlr.com/sitemap.xml",
+    host: "https://www.exzlr.com",
   };
 }

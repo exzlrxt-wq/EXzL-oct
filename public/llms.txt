@@ -1,0 +1,28 @@
+# EXZLR
+
+> A digital reflection of your business, with a system of automations running under it. 24/7, on your own server.
+
+- Website: https://www.exzlr.com/
+- Founder: Ojas
+- Location: Vadodara, Gujarat, India
+- Contact: admin@exzlr.com | +91 75050 19910
+- Instagram: https://instagram.com/exzlr.corp
+
+## Three-Layer Architecture
+1. **Reflection** — Remembers business rules and past Yes/No decisions, asks concise daily questions, and prepares three distinct options.
+2. **Engines** — Six core operational and revenue engines mapped inside the EXZLR Radar interface.
+3. **Automations** — Modular skills inside each engine, toggled or extended one at a time.
+
+## Core Engines (16 Modular Skills)
+- **Content & Ads**: Content options, dual-AI quality check, human Yes/No approval gate, scheduled Auto-Poster, and Ad Waste Watchdog (flags zero-lead Meta/Google ad burn and drafts fresh creative angles).
+- **Outbound Hunter**: Daily B2B Signal Hunter with personalized outreach hooks and capped Approved Drip sequences.
+- **Inbound & Revival**: 60s Ad & DM Closer (EN/HI/GU instant qualification + live hot-buyer alerts), Follow-Up Chaser, and Dead-Lead Revival batches.
+- **Money & Retention**: GST-aware Bill Maker, polite Payment Chaser, and post-sale Google Review, Referral & Repeat-Order loops.
+- **Market Watch**: Industry RSS and policy News Scout scored for relevance.
+- **Owner Brief**: Automatic Safety Switch (pauses failing workflows and alerts the owner) plus Sunday Elixir Weekly Synopsis (open-book AI and server fuel cost report).
+
+## Ownership & Safety Model
+- Single-tenant dedicated server, API keys, and accounts owned directly by the client in their own name.
+- Open-book run cost ("The system is the car; run cost is the fuel").
+- Human Yes/No approval gate before external posts, sends, or ad actions.
+- Delivery timeline: 2–3 weeks across three meetings (kickoff, midway review, handover).

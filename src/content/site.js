@@ -7,7 +7,7 @@
 
 export const SITE = {
   name: "EXZLR",
-  domain: "https://exzlr.com",
+  domain: "https://www.exzlr.com",
   city: "Vadodara, India",
   email: "admin@exzlr.com",
   phone: "+91 75050 19910",
@@ -18,23 +18,27 @@ export const SITE = {
 };
 
 export const SEO = {
-  title: "EXZLR — Business, unmanned.",
+  title: "EXZLR — AI Business Automation & Digital Reflection | Vadodara, India",
   description:
-    "EXZLR sets up a digital reflection of your business, with a system of automations running under it. 24/7, on your own server. Nothing goes live without your yes or no.",
+    "EXZLR sets up an AI business engine on your own server in Vadodara, India: 60-second lead closing, outbound hunting, dead-lead revival, dual-AI content, ad waste audits, and review loops. Nothing goes live without your yes or no.",
   keywords: [
-    "business automation",
-    "AI employees",
-    "automation for small business",
-    "workflow automation",
-    "own server automation",
-    "Vadodara",
-    "India",
+    "EXZLR",
+    "AI business automation India",
+    "AI automation Vadodara",
+    "business automation Gujarat",
+    "WhatsApp lead automation",
+    "outbound B2B automation",
+    "dead lead reactivation",
+    "Meta ad waste audit",
+    "AI employees for small business",
+    "dedicated server workflow automation",
+    "n8n automation agency India",
   ],
   ogTitle: "EXZLR — Business, unmanned.",
   ogDescription:
-    "A digital reflection of your business, with a system of automations running under it. 24/7, on your own server.",
+    "Six AI-assisted engines on your own server: Inbound & Revival, Outbound Hunter, Content & Ads, Money & Retention, Market Watch, and Owner Brief. Nothing fires without your Yes.",
   orgDescription:
-    "EXZLR sets up a business engine on the client's own server: a Reflection that remembers and asks, Engines that do the work, and Automations you add or remove anytime.",
+    "EXZLR sets up a digital reflection and autonomous business engines on the client's own server — 24/7, open-book run cost, and human Yes/No approval on every action.",
   jobTitle: "Founder, EXZLR",
 };
 

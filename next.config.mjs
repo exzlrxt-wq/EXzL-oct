@@ -42,12 +42,12 @@ const nextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval'", // unsafe-inline needed for Next.js inline scripts
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com", // unsafe-inline needed for Next.js inline scripts; GTM/GA4 for optional analytics
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "font-src 'self' https://fonts.gstatic.com",
-              "img-src 'self' data: blob:",
+              "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com",
               "media-src 'self'",
-              "connect-src 'self' https://api.resend.com",
+              "connect-src 'self' https://api.resend.com https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com",
               "frame-ancestors 'none'",
             ].join("; "),
           },
